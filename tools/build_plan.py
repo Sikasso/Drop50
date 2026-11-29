@@ -1,4 +1,4 @@
-"""Builds dist/plan.json (Drop50 v2) from the rotation found by rot.py."""
+"""Builds the Drop50 v2 program and trainer-led workout schedule."""
 import json, sys
 
 OUT = sys.argv[1]
@@ -107,6 +107,34 @@ def library_exercise(id, name, group, slot, gear, basis, inc, cues, mistake, **e
                 cues=cues, mistake=mistake, frames=0, **extra)
 
 EX += [
+    library_exercise("leg_extension", "Seated leg extension", "legs", "G", "Machine", "total", 5,
+        ["Set the machine pivot near your knee and sit with your back against the pad.",
+         "Extend your knees smoothly, then lower the pad under control."],
+        "Kicking the weight up or letting the stack crash."),
+    library_exercise("standing_barbell_shoulder_press", "Standing barbell shoulder press", "shoulders", "C", "Barbell", "total", 5,
+        ["Stand with feet about hip-width and the bar at shoulder height.",
+         "Brace your trunk, press overhead, then lower the bar under control."],
+        "Leaning back excessively to move the bar."),
+    library_exercise("chest_supported_machine_row", "Chest-supported machine row", "back", "E", "Machine", "total", 10,
+        ["Set the chest pad and seat so your arms can reach the handles comfortably.",
+         "Keep your chest supported as you pull the handles back, then reach forward under control."],
+        "Lifting your chest from the pad or using momentum."),
+    library_exercise("single_arm_dumbbell_curl", "Single-arm dumbbell curl", "biceps", "F", "Dumbbell", "single", 5,
+        ["Stand tall with a dumbbell at your side and keep your upper arm near your torso.",
+         "Curl smoothly with your palm facing up, then lower under control. Complete all reps on each side."],
+        "Swinging your body or lifting the elbow to raise the weight.", arm="bi", uni=True),
+    library_exercise("pendulum_squat", "Pendulum squat", "legs", "A", "Machine", "total", 10,
+        ["Set your shoulders under the pads and keep your back against the support.",
+         "Keep your feet planted as you lower under control, then press through the whole foot."],
+        "Letting your heels lift or pelvis roll away from the pad."),
+    library_exercise("pec_deck_fly", "Pec deck chest fly", "chest", "G", "Machine", "total", 5,
+        ["Set the seat so handles are near chest height and keep your back against the pad.",
+         "Bring the handles together with a soft elbow bend, then open under control."],
+        "Forcing the handles behind a comfortable shoulder range."),
+    library_exercise("single_arm_cable_pushdown", "Single-arm cable pushdown", "triceps", "F", "Cable", "single", 5,
+        ["Face the cable and hold a single handle with your elbow near your side.",
+         "Extend your elbow smoothly, then return under control. Complete all reps on each side."],
+        "Moving the shoulder or swinging the torso to push the weight.", arm="tri", uni=True),
     library_exercise("barbell_bench_press", "Barbell bench press", "chest", "D", "Barbell", "total", 5,
         ["Set the rack safeties or use a spotter. Plant both feet and pull your shoulder blades back.",
          "Lower the bar to your lower chest with wrists stacked over elbows.",
@@ -184,6 +212,22 @@ CLIPS = {
     "dumbbell_curl": "https://wger.de/media/exercise-video/92/8bfb917c-3d0d-49b9-8073-5d7e01c1b894.MOV",
     "hammer_curl": "https://wger.de/media/exercise-video/272/df069052-2173-4f24-855f-a0eebe729f24.MOV",
 }
+PERSONAL_CLIPS = {
+    "leg_extension": ("https://www.tiktok.com/@1bigten.fit/video/7711506940282555678", "Alex Fumbah"),
+    "hamstring_curl": ("https://www.tiktok.com/@1bigten.fit/video/7711506940282555678", "Alex Fumbah"),
+    "standing_barbell_shoulder_press": ("https://www.tiktok.com/@1bigten.fit/video/7700274050924416286", "Alex Fumbah"),
+    "machine_chest_press": ("https://www.tiktok.com/@1bigten.fit/video/7692922078218947871", "Alex Fumbah"),
+    "romanian_deadlift": ("https://www.tiktok.com/@1bigten.fit/video/7711506940282555678", "Alex Fumbah"),
+    "barbell_bench_press": ("https://www.tiktok.com/@1bigten.fit/video/7692958930409983262", "Alex Fumbah"),
+    "chest_supported_machine_row": ("https://www.tiktok.com/@1bigten.fit/video/7710308813273894175", "Alex Fumbah"),
+    "single_arm_dumbbell_curl": ("https://www.tiktok.com/@1bigten.fit/video/7691839780115500318", "Alex Fumbah"),
+    "lat_pulldown": ("https://www.tiktok.com/@1bigten.fit/video/7693594021377166622", "Alex Fumbah"),
+    "machine_dip": ("https://www.tiktok.com/@1bigten.fit/video/7701382178122255647", "Alex Fumbah"),
+    "pendulum_squat": ("https://www.tiktok.com/@1bigten.fit/video/7709181162698149151", "Alex Fumbah"),
+    "machine_shoulder_press": ("https://www.tiktok.com/@1bigten.fit/video/7701382178122255647", "Alex Fumbah"),
+    "pec_deck_fly": ("https://www.tiktok.com/@1bigten.fit/video/7701382178122255647", "Alex Fumbah"),
+    "single_arm_cable_pushdown": ("https://www.tiktok.com/@1bigten.fit/video/7708890471463931166", "Alex Fumbah"),
+}
 CC_CLIPS = {
     "dumbbell_fly": ("https://www.youtube.com/watch?v=T-Ecfg7smog", "Fitnessyard"),
     "machine_dip": ("https://www.youtube.com/watch?v=iZ9Oq8-cU4A", "David Kimmerle"),
@@ -220,9 +264,13 @@ CC_CLIPS = {
 }
 PHOTO_DEMOS = set("barbell_bench_press chest_supported_dumbbell_row dumbbell_calf_raise dumbbell_concentration_curl dumbbell_floor_press dumbbell_fly dumbbell_reverse_lunge kettlebell_floor_press kettlebell_goblet_squat".split())
 for exercise in EX:
-    exercise["clip"] = exercise["id"] in CLIPS or exercise["id"] in CC_CLIPS
+    exercise["clip"] = exercise["id"] in CLIPS or exercise["id"] in CC_CLIPS or exercise["id"] in PERSONAL_CLIPS
     if exercise["clip"]:
-        if exercise["id"] in CC_CLIPS:
+        if exercise["id"] in PERSONAL_CLIPS:
+            exercise["clip_source"], exercise["clip_author"] = PERSONAL_CLIPS[exercise["id"]]
+            exercise["clip_license"] = "Rights not specified"
+            exercise["clip_license_url"] = exercise["clip_source"]
+        elif exercise["id"] in CC_CLIPS:
             exercise["clip_source"], exercise["clip_author"] = CC_CLIPS[exercise["id"]]
             exercise["clip_license"] = "CC BY 3.0"
             exercise["clip_license_url"] = "https://creativecommons.org/licenses/by/3.0/"
@@ -249,32 +297,31 @@ def focus(label, summary, minutes, **blocks):
                 blocks=[dict(slot=slot, ex=exercises.split()) for slot, exercises in blocks.items()])
 
 FOCUSES = {
-    "full": {"label": "Full body", "summary": "Train legs, upper body, and arms in the regular three-week rotation.", "minutes": 55},
-    "legs": focus("Legs", "Start with a squat and hinge, then finish with hamstrings and calves.", 40,
-                  A="leg_press", B="romanian_deadlift", G="hamstring_curl", H="dumbbell_calf_raise"),
+    "full": {"label": "Full body", "summary": "Train legs, upper body, and arms across a three-week schedule.", "minutes": 55},
+    "legs": focus("Legs", "Start with a squat and hinge, then finish with leg extensions and hamstring curls.", 40,
+                  A="pendulum_squat", B="romanian_deadlift", G="leg_extension", H="hamstring_curl"),
     "arms": focus("Arms", "Alternate a biceps move and a triceps move in each superset. Rest after both.", 30,
-                  F="dumbbell_curl rope_pushdown", G="hammer_curl dumbbell_overhead_extension"),
-    "chest": focus("Chest", "Start with a flat press, follow with an incline press, and finish with flyes.", 35,
-                   D="barbell_bench_press", G="incline_dumbbell_press", H="dumbbell_fly"),
-    "back": focus("Back", "Start with a pulldown, then row with chest support and finish one side at a time.", 35,
-                  E="lat_pulldown", G="chest_supported_dumbbell_row", H="kettlebell_row"),
-    "shoulders": focus("Shoulders", "Start with an overhead press, then train your side and rear delts.", 30,
-                       C="dumbbell_overhead_press", G="lateral_raise", H="dumbbell_reverse_fly"),
+                  F="single_arm_dumbbell_curl single_arm_cable_pushdown", G="machine_dip"),
+    "chest": focus("Chest", "Start with a barbell press, then use the chest press and pec deck.", 35,
+                   D="barbell_bench_press", G="machine_chest_press", H="pec_deck_fly"),
+    "back": focus("Back", "Use a pulldown and a chest-supported row.", 30,
+                  E="lat_pulldown", G="chest_supported_machine_row"),
+    "shoulders": focus("Shoulders", "Press with the machine and barbell.", 25,
+                       C="machine_shoulder_press", G="standing_barbell_shoulder_press"),
 }
 
+# Trainer-led options for future workouts; existing sessions keep their original IDs.
 POOLS = {
-  "A": ["leg_press", "hack_squat", "split_squat"],
-  "B": ["romanian_deadlift", "hip_thrust", "back_extension"],
-  "C": ["dumbbell_overhead_press", "machine_shoulder_press", "arnold_press"],
-  "D": ["dumbbell_bench_press", "incline_dumbbell_press", "machine_chest_press"],
-  "E": ["lat_pulldown", "seated_cable_row", "one_arm_dumbbell_row"],
-  "Fb": ["dumbbell_curl", "hammer_curl", "incline_dumbbell_curl"],
-  "Ft": ["rope_pushdown", "overhead_rope_extension", "machine_dip"],
+  "A": ["pendulum_squat"],
+  "B": ["romanian_deadlift"],
+  "C": ["machine_shoulder_press", "standing_barbell_shoulder_press"],
+  "D": ["barbell_bench_press", "machine_chest_press"],
+  "E": ["lat_pulldown", "chest_supported_machine_row"],
+  "Fb": ["single_arm_dumbbell_curl"],
+  "Ft": ["single_arm_cable_pushdown", "machine_dip"],
 }
-# from rot.py: each exercise 3x per cycle, never in consecutive sessions, no two sessions share >3 of 7 picks
-ROT = [(1,0,2,2,1,1,1),(2,2,1,1,2,2,0),(0,1,0,2,0,1,1),(2,2,2,1,1,0,2),(1,1,0,0,2,1,0),
-       (0,0,1,1,1,2,2),(1,2,0,0,0,0,1),(0,0,2,2,2,2,0),(2,1,1,0,0,0,2)]
-FINISHER = {1: "lateral_raise", 2: "hamstring_curl"}  # by day index within the week
+ROT = [tuple((s + i) % len(POOLS[k]) for i, k in enumerate(["A", "B", "C", "D", "E", "Fb", "Ft"])) for s in range(9)]
+FINISHER = {1: "hamstring_curl", 2: "leg_extension"}
 
 rotation = []
 for s, t in enumerate(ROT):

@@ -8,48 +8,51 @@ const sessionWith = (id, at, entries, completed = true) => ({ id, seq: 0, date: 
 const entry = (ex, presc, sets) => ({ ex, presc, scheme: E.schemeOf(presc), sets: sets.map(([w, r, done = true]) => ({ w, r, done })) });
 const M1 = plan.phases[0].presc.compound, M2 = plan.phases[1].presc.compound, M3 = plan.phases[2].presc.compound;
 
-test("rotation: 9 sessions, six slots each, every pool exercise 3x, never back to back", () => {
+test("rotation: nine trainer-led full-body sessions with varied upper-body options", () => {
   assert.equal(plan.rotation.length, 9);
-  const counts = {};
   plan.rotation.forEach((t, i) => {
     assert.deepEqual(t.blocks.slice(0, 6).map((b) => b.slot), ["A", "B", "C", "D", "E", "F"]);
     assert.equal(t.blocks[5].ex.length, 2);
-    const next = plan.rotation[(i + 1) % 9];
-    for (const b of t.blocks.slice(0, 6)) {
-      b.ex.forEach((x) => (counts[x] = (counts[x] || 0) + 1));
-      const nb = next.blocks.find((n) => n.slot === b.slot);
-      b.ex.forEach((x) => assert.ok(!nb.ex.includes(x), `${x} repeats in consecutive sessions ${t.id}->${next.id}`));
+    for (const block of t.blocks) for (const id of block.ex) {
+      const x = E.exercise(plan, id);
+      assert.ok(x, id);
+      assert.equal(x.clip_author, "Alex Fumbah", id);
+      assert.equal(x.clip_license, "Rights not specified", id);
+    }
+    if (i < 8) for (const slot of ["C", "D", "E"]) {
+      assert.notEqual(t.blocks.find(b => b.slot === slot).ex[0], plan.rotation[i + 1].blocks.find(b => b.slot === slot).ex[0]);
     }
   });
-  for (const [x, n] of Object.entries(counts)) assert.equal(n, 3, x);
-  for (const id of Object.keys(counts)) assert.ok(E.exercise(plan, id), id);
   for (const ex of plan.exercises) assert.ok(ex.cues.length >= 2 && ex.mistake && ex.gear && Number.isInteger(ex.frames) && ex.frames >= 0 && plan.groups[ex.group], ex.id);
+  for (const focus of Object.values(plan.focuses)) for (const block of focus.blocks || []) for (const id of block.ex)
+    assert.equal(E.exercise(plan, id).clip_author, "Alex Fumbah", id);
 });
 
 test("changing focus keeps checked and typed sets, even when the new workout uses the same slot", () => {
   const s = E.newSession(plan, 0, START, START);
   const checked = s.entries.A, typed = s.entries.F1;
+  checked.ex = "hack_squat"; typed.ex = "hammer_curl";
   Object.assign(checked.sets[0], { w: 75, r: 8, done: true });
   typed.sets[0].w = 0;
 
   assert.equal(E.setFocus(plan, s, "legs"), true);
   assert.equal(s.entries.A, checked);
   assert.equal(s.entries.F1, typed);
-  assert.equal(s.entries["A-next"].ex, "leg_press");
+  assert.equal(s.entries["A-next"].ex, "pendulum_squat");
   assert.equal(s.entries.C, undefined);
   assert.equal(E.blockOfKey("A-next"), "A-next");
 
   assert.equal(E.setFocus(plan, s, "arms"), true);
   assert.equal(s.entries.A, checked);
   assert.equal(s.entries.F1, typed);
-  assert.equal(s.entries["F-next1"].ex, "dumbbell_curl");
+  assert.equal(s.entries["F-next1"].ex, "single_arm_dumbbell_curl");
   assert.equal(E.blockOfKey("F-next2"), "F-next");
   assert.equal(s.seq, 0);
   assert.equal(s.tpl, "W1D1");
   assert.equal(E.setFocus(plan, s, "full"), true);
   assert.equal(s.entries.A, checked);
   assert.equal(s.entries.F1, typed);
-  assert.equal(s.entries["F-next"].ex, plan.rotation[0].blocks[5].ex[1]);
+  assert.equal(s.entries["F-next2"].ex, plan.rotation[0].blocks[5].ex[1]);
 });
 
 test("cross-group swaps use the replacement prescription and protect entered sets", () => {
@@ -222,4 +225,23 @@ test("health hand-off: parses Shortcut text and JSON, ignores unrelated clipboar
   assert.equal(E.parseHealth("drop50"), null);
   assert.equal(E.parseHealth(null), null);
   assert.deepEqual(E.mergeHealth({ weight: 255, calories: 1800 }, { steps: 9000.4 }), { weight: 255, calories: 1800, steps: 9000 });
+});
+
+
+test("trainer exercises preserve older IDs and support swaps", () => {
+  const old = E.newSession(plan, 0, START, START);
+  old.entries.A.ex = "hack_squat";
+  old.entries.A.sets[0] = { w: 90, r: 8, done: true };
+  const original = JSON.stringify(old);
+  const fresh = E.newSession(plan, 0, START, START);
+  assert.equal(JSON.stringify(old), original);
+  assert.equal(E.exercise(plan, old.entries.A.ex).name, "Hack squat");
+  assert.equal(E.swapExercise(plan, fresh, "E", "pec_deck_fly"), true);
+  assert.equal(fresh.entries.E.ex, "pec_deck_fly");
+  assert.equal(E.exercise(plan, "pec_deck_fly").gear, "Machine");
+  for (const id of ["pendulum_squat", "single_arm_cable_pushdown", "pec_deck_fly", "machine_shoulder_press"]) {
+    const x = E.exercise(plan, id);
+    assert.equal(x.clip_license, "Rights not specified");
+    assert.ok(x.clip_source.includes("1bigten.fit"));
+  }
 });

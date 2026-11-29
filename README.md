@@ -1,7 +1,7 @@
 # Drop50
 
 A personal, phone-first training log: a 3×/week full-body program (trainer.neal's 90-day framework) with a
-3-week exercise rotation, one-tap set logging, "beat last time" targets, and daily weight/steps/food tiles.
+3-week schedule of trainer-led full-body workouts, one-tap set logging, "beat last time" targets, and daily weight/steps/food tiles.
 Static site on GitHub Pages; data stays on the phone.
 
 ## Use it on iPhone
@@ -19,7 +19,7 @@ New versions install in the background; Today shows **Update now** when one is r
 
 - `dist/` — the site (no build step): `index.html`, `styles.css`, `app.js` (UI), `engine.js` (program +
   progression logic, shared with tests), `plan.json` (program data), `sw.js` (offline cache), `media/` (demo frames).
-- `tools/build_plan.py` — regenerates `dist/plan.json`; `tools/rot.py` searches the balanced rotation.
+- `tools/build_plan.py` — regenerates `dist/plan.json`; the schedule uses a smaller set of trainer-led movements and alternates several upper-body exercises.
 - `tools/release.sh` — stamps a new version into `app.js` + `sw.js` and runs the tests. Run before every push.
 - `tests/` — `node --test tests/`.
 - `docs/SPEC-v2.md` — the design spec.
@@ -31,6 +31,6 @@ python3 -m http.server 47311 --directory dist   # then open http://127.0.0.1:473
 node --test tests/
 ```
 
-Exercise cards use local, ad-free media. All 42 exercises have looping video demonstrations. The media is cached for offline use.
+Exercise cards use local, ad-free media. The workout schedule and focus options use trainer-led local demonstrations; older exercises remain available for swaps and workout history. The media is cached for offline use.
 Credits and licenses are documented in [MEDIA_SOURCES.md](docs/MEDIA_SOURCES.md).
 This is a general fitness tool, not medical advice.

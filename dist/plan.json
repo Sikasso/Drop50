@@ -331,10 +331,10 @@
    "mistake": "Rounding the back to reach lower.",
    "group": "legs",
    "clip": true,
-   "clip_source": "https://www.youtube.com/watch?v=4gvDmkwkfis",
-   "clip_author": "Lance Goyke",
-   "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
    "gear": "Dumbbell"
   },
   {
@@ -415,7 +415,10 @@
    "mistake": "Seat too low, which pinches the shoulders.",
    "group": "shoulders",
    "clip": true,
-   "clip_source": "https://wger.de/media/exercise-video/543/dbfd396b-1aab-4a64-a50b-2c31ff0a2cf7.MOV",
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
    "gear": "Machine"
   },
   {
@@ -490,10 +493,10 @@
    "mistake": "Shoulders rolling forward off the pad.",
    "group": "chest",
    "clip": true,
-   "clip_source": "https://www.youtube.com/watch?v=oM7lwgPFXf8",
-   "clip_author": "Avid Fitness",
-   "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7692922078218947871",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7692922078218947871",
    "gear": "Machine"
   },
   {
@@ -511,10 +514,10 @@
    "mistake": "Leaning way back and swinging the weight.",
    "group": "back",
    "clip": true,
-   "clip_source": "https://www.youtube.com/watch?v=ZxgD_89klTQ",
-   "clip_author": "Colossus Fitness",
-   "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7693594021377166622",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7693594021377166622",
    "gear": "Cable"
   },
   {
@@ -699,10 +702,10 @@
    "mistake": "Shrugging the shoulders up toward the ears.",
    "group": "triceps",
    "clip": true,
-   "clip_source": "https://www.youtube.com/watch?v=iZ9Oq8-cU4A",
-   "clip_author": "David Kimmerle",
-   "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
    "gear": "Machine"
   },
   {
@@ -758,8 +761,155 @@
    "mistake": "Letting the stack crash between reps.",
    "group": "legs",
    "clip": true,
-   "clip_source": "https://wger.de/media/exercise-video/366/43df4b79-d4c3-4fbf-bcb5-e0d825b84120.MOV",
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
    "gear": "Machine"
+  },
+  {
+   "id": "leg_extension",
+   "name": "Seated leg extension",
+   "group": "legs",
+   "slot": "G",
+   "gear": "Machine",
+   "basis": "total",
+   "inc": 5,
+   "cues": [
+    "Set the machine pivot near your knee and sit with your back against the pad.",
+    "Extend your knees smoothly, then lower the pad under control."
+   ],
+   "mistake": "Kicking the weight up or letting the stack crash.",
+   "frames": 0,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678"
+  },
+  {
+   "id": "standing_barbell_shoulder_press",
+   "name": "Standing barbell shoulder press",
+   "group": "shoulders",
+   "slot": "C",
+   "gear": "Barbell",
+   "basis": "total",
+   "inc": 5,
+   "cues": [
+    "Stand with feet about hip-width and the bar at shoulder height.",
+    "Brace your trunk, press overhead, then lower the bar under control."
+   ],
+   "mistake": "Leaning back excessively to move the bar.",
+   "frames": 0,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7700274050924416286",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7700274050924416286"
+  },
+  {
+   "id": "chest_supported_machine_row",
+   "name": "Chest-supported machine row",
+   "group": "back",
+   "slot": "E",
+   "gear": "Machine",
+   "basis": "total",
+   "inc": 10,
+   "cues": [
+    "Set the chest pad and seat so your arms can reach the handles comfortably.",
+    "Keep your chest supported as you pull the handles back, then reach forward under control."
+   ],
+   "mistake": "Lifting your chest from the pad or using momentum.",
+   "frames": 0,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7710308813273894175",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7710308813273894175"
+  },
+  {
+   "id": "single_arm_dumbbell_curl",
+   "name": "Single-arm dumbbell curl",
+   "group": "biceps",
+   "slot": "F",
+   "gear": "Dumbbell",
+   "basis": "single",
+   "inc": 5,
+   "cues": [
+    "Stand tall with a dumbbell at your side and keep your upper arm near your torso.",
+    "Curl smoothly with your palm facing up, then lower under control. Complete all reps on each side."
+   ],
+   "mistake": "Swinging your body or lifting the elbow to raise the weight.",
+   "frames": 0,
+   "arm": "bi",
+   "uni": true,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7691839780115500318",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7691839780115500318"
+  },
+  {
+   "id": "pendulum_squat",
+   "name": "Pendulum squat",
+   "group": "legs",
+   "slot": "A",
+   "gear": "Machine",
+   "basis": "total",
+   "inc": 10,
+   "cues": [
+    "Set your shoulders under the pads and keep your back against the support.",
+    "Keep your feet planted as you lower under control, then press through the whole foot."
+   ],
+   "mistake": "Letting your heels lift or pelvis roll away from the pad.",
+   "frames": 0,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7709181162698149151",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7709181162698149151"
+  },
+  {
+   "id": "pec_deck_fly",
+   "name": "Pec deck chest fly",
+   "group": "chest",
+   "slot": "G",
+   "gear": "Machine",
+   "basis": "total",
+   "inc": 5,
+   "cues": [
+    "Set the seat so handles are near chest height and keep your back against the pad.",
+    "Bring the handles together with a soft elbow bend, then open under control."
+   ],
+   "mistake": "Forcing the handles behind a comfortable shoulder range.",
+   "frames": 0,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647"
+  },
+  {
+   "id": "single_arm_cable_pushdown",
+   "name": "Single-arm cable pushdown",
+   "group": "triceps",
+   "slot": "F",
+   "gear": "Cable",
+   "basis": "single",
+   "inc": 5,
+   "cues": [
+    "Face the cable and hold a single handle with your elbow near your side.",
+    "Extend your elbow smoothly, then return under control. Complete all reps on each side."
+   ],
+   "mistake": "Moving the shoulder or swinging the torso to push the weight.",
+   "frames": 0,
+   "arm": "tri",
+   "uni": true,
+   "clip": true,
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7708890471463931166",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7708890471463931166"
   },
   {
    "id": "barbell_bench_press",
@@ -777,10 +927,10 @@
    "mistake": "Bouncing the bar off your chest or lifting your hips.",
    "frames": 2,
    "clip": true,
-   "clip_source": "https://www.youtube.com/watch?v=nU35lVLojjM",
-   "clip_author": "Avid Fitness",
-   "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7692958930409983262",
+   "clip_author": "Alex Fumbah",
+   "clip_license": "Rights not specified",
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7692958930409983262"
   },
   {
    "id": "dumbbell_floor_press",
@@ -1102,18 +1252,18 @@
  "focuses": {
   "full": {
    "label": "Full body",
-   "summary": "Train legs, upper body, and arms in the regular three-week rotation.",
+   "summary": "Train legs, upper body, and arms across a three-week schedule.",
    "minutes": 55
   },
   "legs": {
    "label": "Legs",
-   "summary": "Start with a squat and hinge, then finish with hamstrings and calves.",
+   "summary": "Start with a squat and hinge, then finish with leg extensions and hamstring curls.",
    "minutes": 40,
    "blocks": [
     {
      "slot": "A",
      "ex": [
-      "leg_press"
+      "pendulum_squat"
      ]
     },
     {
@@ -1125,13 +1275,13 @@
     {
      "slot": "G",
      "ex": [
-      "hamstring_curl"
+      "leg_extension"
      ]
     },
     {
      "slot": "H",
      "ex": [
-      "dumbbell_calf_raise"
+      "hamstring_curl"
      ]
     }
    ]
@@ -1144,22 +1294,21 @@
     {
      "slot": "F",
      "ex": [
-      "dumbbell_curl",
-      "rope_pushdown"
+      "single_arm_dumbbell_curl",
+      "single_arm_cable_pushdown"
      ]
     },
     {
      "slot": "G",
      "ex": [
-      "hammer_curl",
-      "dumbbell_overhead_extension"
+      "machine_dip"
      ]
     }
    ]
   },
   "chest": {
    "label": "Chest",
-   "summary": "Start with a flat press, follow with an incline press, and finish with flyes.",
+   "summary": "Start with a barbell press, then use the chest press and pec deck.",
    "minutes": 35,
    "blocks": [
     {
@@ -1171,21 +1320,21 @@
     {
      "slot": "G",
      "ex": [
-      "incline_dumbbell_press"
+      "machine_chest_press"
      ]
     },
     {
      "slot": "H",
      "ex": [
-      "dumbbell_fly"
+      "pec_deck_fly"
      ]
     }
    ]
   },
   "back": {
    "label": "Back",
-   "summary": "Start with a pulldown, then row with chest support and finish one side at a time.",
-   "minutes": 35,
+   "summary": "Use a pulldown and a chest-supported row.",
+   "minutes": 30,
    "blocks": [
     {
      "slot": "E",
@@ -1196,38 +1345,26 @@
     {
      "slot": "G",
      "ex": [
-      "chest_supported_dumbbell_row"
-     ]
-    },
-    {
-     "slot": "H",
-     "ex": [
-      "kettlebell_row"
+      "chest_supported_machine_row"
      ]
     }
    ]
   },
   "shoulders": {
    "label": "Shoulders",
-   "summary": "Start with an overhead press, then train your side and rear delts.",
-   "minutes": 30,
+   "summary": "Press with the machine and barbell.",
+   "minutes": 25,
    "blocks": [
     {
      "slot": "C",
      "ex": [
-      "dumbbell_overhead_press"
+      "machine_shoulder_press"
      ]
     },
     {
      "slot": "G",
      "ex": [
-      "lateral_raise"
-     ]
-    },
-    {
-     "slot": "H",
-     "ex": [
-      "dumbbell_reverse_fly"
+      "standing_barbell_shoulder_press"
      ]
     }
    ]
@@ -1235,40 +1372,30 @@
  },
  "pools": {
   "A": [
-   "leg_press",
-   "hack_squat",
-   "split_squat",
+   "pendulum_squat",
    "goblet_squat"
   ],
   "B": [
-   "romanian_deadlift",
-   "hip_thrust",
-   "back_extension"
+   "romanian_deadlift"
   ],
   "C": [
-   "dumbbell_overhead_press",
    "machine_shoulder_press",
-   "arnold_press"
+   "standing_barbell_shoulder_press"
   ],
   "D": [
-   "dumbbell_bench_press",
-   "incline_dumbbell_press",
+   "barbell_bench_press",
    "machine_chest_press"
   ],
   "E": [
    "lat_pulldown",
-   "seated_cable_row",
-   "one_arm_dumbbell_row",
+   "chest_supported_machine_row",
    "close_grip_pulldown"
   ],
   "Fb": [
-   "dumbbell_curl",
-   "hammer_curl",
-   "incline_dumbbell_curl"
+   "single_arm_dumbbell_curl"
   ],
   "Ft": [
-   "rope_pushdown",
-   "overhead_rope_extension",
+   "single_arm_cable_pushdown",
    "machine_dip",
    "dumbbell_overhead_extension"
   ],
@@ -1286,7 +1413,7 @@
     {
      "slot": "A",
      "ex": [
-      "hack_squat"
+      "pendulum_squat"
      ]
     },
     {
@@ -1298,101 +1425,7 @@
     {
      "slot": "C",
      "ex": [
-      "arnold_press"
-     ]
-    },
-    {
-     "slot": "D",
-     "ex": [
-      "machine_chest_press"
-     ]
-    },
-    {
-     "slot": "E",
-     "ex": [
-      "seated_cable_row"
-     ]
-    },
-    {
-     "slot": "F",
-     "ex": [
-      "hammer_curl",
-      "overhead_rope_extension"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "W1D2",
-   "week": 1,
-   "day": 2,
-   "blocks": [
-    {
-     "slot": "A",
-     "ex": [
-      "split_squat"
-     ]
-    },
-    {
-     "slot": "B",
-     "ex": [
-      "back_extension"
-     ]
-    },
-    {
-     "slot": "C",
-     "ex": [
       "machine_shoulder_press"
-     ]
-    },
-    {
-     "slot": "D",
-     "ex": [
-      "incline_dumbbell_press"
-     ]
-    },
-    {
-     "slot": "E",
-     "ex": [
-      "one_arm_dumbbell_row"
-     ]
-    },
-    {
-     "slot": "F",
-     "ex": [
-      "incline_dumbbell_curl",
-      "rope_pushdown"
-     ]
-    },
-    {
-     "slot": "X",
-     "ex": [
-      "lateral_raise"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "W1D3",
-   "week": 1,
-   "day": 3,
-   "blocks": [
-    {
-     "slot": "A",
-     "ex": [
-      "leg_press"
-     ]
-    },
-    {
-     "slot": "B",
-     "ex": [
-      "hip_thrust"
-     ]
-    },
-    {
-     "slot": "C",
-     "ex": [
-      "dumbbell_overhead_press"
      ]
     },
     {
@@ -1410,14 +1443,108 @@
     {
      "slot": "F",
      "ex": [
-      "hammer_curl",
-      "overhead_rope_extension"
+      "single_arm_dumbbell_curl",
+      "single_arm_cable_pushdown"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W1D2",
+   "week": 1,
+   "day": 2,
+   "blocks": [
+    {
+     "slot": "A",
+     "ex": [
+      "pendulum_squat"
+     ]
+    },
+    {
+     "slot": "B",
+     "ex": [
+      "romanian_deadlift"
+     ]
+    },
+    {
+     "slot": "C",
+     "ex": [
+      "standing_barbell_shoulder_press"
+     ]
+    },
+    {
+     "slot": "D",
+     "ex": [
+      "barbell_bench_press"
+     ]
+    },
+    {
+     "slot": "E",
+     "ex": [
+      "chest_supported_machine_row"
+     ]
+    },
+    {
+     "slot": "F",
+     "ex": [
+      "single_arm_dumbbell_curl",
+      "machine_dip"
      ]
     },
     {
      "slot": "X",
      "ex": [
       "hamstring_curl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W1D3",
+   "week": 1,
+   "day": 3,
+   "blocks": [
+    {
+     "slot": "A",
+     "ex": [
+      "pendulum_squat"
+     ]
+    },
+    {
+     "slot": "B",
+     "ex": [
+      "romanian_deadlift"
+     ]
+    },
+    {
+     "slot": "C",
+     "ex": [
+      "machine_shoulder_press"
+     ]
+    },
+    {
+     "slot": "D",
+     "ex": [
+      "machine_chest_press"
+     ]
+    },
+    {
+     "slot": "E",
+     "ex": [
+      "lat_pulldown"
+     ]
+    },
+    {
+     "slot": "F",
+     "ex": [
+      "single_arm_dumbbell_curl",
+      "single_arm_cable_pushdown"
+     ]
+    },
+    {
+     "slot": "X",
+     "ex": [
+      "leg_extension"
      ]
     }
    ]
@@ -1430,37 +1557,37 @@
     {
      "slot": "A",
      "ex": [
-      "split_squat"
+      "pendulum_squat"
      ]
     },
     {
      "slot": "B",
      "ex": [
-      "back_extension"
+      "romanian_deadlift"
      ]
     },
     {
      "slot": "C",
      "ex": [
-      "arnold_press"
+      "standing_barbell_shoulder_press"
      ]
     },
     {
      "slot": "D",
      "ex": [
-      "incline_dumbbell_press"
+      "barbell_bench_press"
      ]
     },
     {
      "slot": "E",
      "ex": [
-      "seated_cable_row"
+      "chest_supported_machine_row"
      ]
     },
     {
      "slot": "F",
      "ex": [
-      "dumbbell_curl",
+      "single_arm_dumbbell_curl",
       "machine_dip"
      ]
     }
@@ -1474,44 +1601,44 @@
     {
      "slot": "A",
      "ex": [
-      "hack_squat"
+      "pendulum_squat"
      ]
     },
     {
      "slot": "B",
      "ex": [
-      "hip_thrust"
+      "romanian_deadlift"
      ]
     },
     {
      "slot": "C",
      "ex": [
-      "dumbbell_overhead_press"
+      "machine_shoulder_press"
      ]
     },
     {
      "slot": "D",
      "ex": [
-      "dumbbell_bench_press"
+      "machine_chest_press"
      ]
     },
     {
      "slot": "E",
      "ex": [
-      "one_arm_dumbbell_row"
+      "lat_pulldown"
      ]
     },
     {
      "slot": "F",
      "ex": [
-      "hammer_curl",
-      "rope_pushdown"
+      "single_arm_dumbbell_curl",
+      "single_arm_cable_pushdown"
      ]
     },
     {
      "slot": "X",
      "ex": [
-      "lateral_raise"
+      "hamstring_curl"
      ]
     }
    ]
@@ -1524,7 +1651,7 @@
     {
      "slot": "A",
      "ex": [
-      "leg_press"
+      "pendulum_squat"
      ]
     },
     {
@@ -1536,32 +1663,32 @@
     {
      "slot": "C",
      "ex": [
-      "machine_shoulder_press"
+      "standing_barbell_shoulder_press"
      ]
     },
     {
      "slot": "D",
      "ex": [
-      "incline_dumbbell_press"
+      "barbell_bench_press"
      ]
     },
     {
      "slot": "E",
      "ex": [
-      "seated_cable_row"
+      "chest_supported_machine_row"
      ]
     },
     {
      "slot": "F",
      "ex": [
-      "incline_dumbbell_curl",
+      "single_arm_dumbbell_curl",
       "machine_dip"
      ]
     },
     {
      "slot": "X",
      "ex": [
-      "hamstring_curl"
+      "leg_extension"
      ]
     }
    ]
@@ -1574,25 +1701,25 @@
     {
      "slot": "A",
      "ex": [
-      "hack_squat"
+      "pendulum_squat"
      ]
     },
     {
      "slot": "B",
      "ex": [
-      "back_extension"
+      "romanian_deadlift"
      ]
     },
     {
      "slot": "C",
      "ex": [
-      "dumbbell_overhead_press"
+      "machine_shoulder_press"
      ]
     },
     {
      "slot": "D",
      "ex": [
-      "dumbbell_bench_press"
+      "machine_chest_press"
      ]
     },
     {
@@ -1604,8 +1731,8 @@
     {
      "slot": "F",
      "ex": [
-      "dumbbell_curl",
-      "overhead_rope_extension"
+      "single_arm_dumbbell_curl",
+      "single_arm_cable_pushdown"
      ]
     }
    ]
@@ -1618,7 +1745,7 @@
     {
      "slot": "A",
      "ex": [
-      "leg_press"
+      "pendulum_squat"
      ]
     },
     {
@@ -1630,32 +1757,32 @@
     {
      "slot": "C",
      "ex": [
-      "arnold_press"
+      "standing_barbell_shoulder_press"
      ]
     },
     {
      "slot": "D",
      "ex": [
-      "machine_chest_press"
+      "barbell_bench_press"
      ]
     },
     {
      "slot": "E",
      "ex": [
-      "one_arm_dumbbell_row"
+      "chest_supported_machine_row"
      ]
     },
     {
      "slot": "F",
      "ex": [
-      "incline_dumbbell_curl",
-      "rope_pushdown"
+      "single_arm_dumbbell_curl",
+      "machine_dip"
      ]
     },
     {
      "slot": "X",
      "ex": [
-      "lateral_raise"
+      "hamstring_curl"
      ]
     }
    ]
@@ -1668,13 +1795,13 @@
     {
      "slot": "A",
      "ex": [
-      "split_squat"
+      "pendulum_squat"
      ]
     },
     {
      "slot": "B",
      "ex": [
-      "hip_thrust"
+      "romanian_deadlift"
      ]
     },
     {
@@ -1686,7 +1813,7 @@
     {
      "slot": "D",
      "ex": [
-      "dumbbell_bench_press"
+      "machine_chest_press"
      ]
     },
     {
@@ -1698,14 +1825,14 @@
     {
      "slot": "F",
      "ex": [
-      "dumbbell_curl",
-      "machine_dip"
+      "single_arm_dumbbell_curl",
+      "single_arm_cable_pushdown"
      ]
     },
     {
      "slot": "X",
      "ex": [
-      "hamstring_curl"
+      "leg_extension"
      ]
     }
    ]

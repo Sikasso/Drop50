@@ -5,11 +5,9 @@
 The following clips are by Goulart, sourced from wger, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They were resized and converted to silent H.264 MP4; originals are linked individually.
 
 - `incline_dumbbell_press.mp4` — [original video](https://wger.de/media/exercise-video/537/b9c937e9-daeb-42a9-be8e-7a77e368478c.MOV) (wger video 24)
-- `machine_shoulder_press.mp4` — [original video](https://wger.de/media/exercise-video/543/dbfd396b-1aab-4a64-a50b-2c31ff0a2cf7.MOV) (wger video 11)
 - `dumbbell_overhead_extension.mp4` — [original video](https://wger.de/media/exercise-video/211/85f6eb25-a76c-409e-9af9-497794ac0dfb.MOV) (wger video 57)
 - `dumbbell_skull_crusher.mp4` — [original video](https://wger.de/media/exercise-video/245/c253303e-9160-4f1f-b4fe-daf1e6c8661d.MOV) (wger video 60)
 - `overhead_rope_extension.mp4` — [original video](https://wger.de/media/exercise-video/659/1f2eb3b6-3185-429f-8330-26dc88f39aff.MOV) (wger video 55)
-- `hamstring_curl.mp4` — [original video](https://wger.de/media/exercise-video/366/43df4b79-d4c3-4fbf-bcb5-e0d825b84120.MOV) (wger video 37)
 - `dumbbell_curl.mp4` — [original video](https://wger.de/media/exercise-video/92/8bfb917c-3d0d-49b9-8073-5d7e01c1b894.MOV) (wger video 48)
 - `hammer_curl.mp4` — [original video](https://wger.de/media/exercise-video/272/df069052-2173-4f24-855f-a0eebe729f24.MOV) (wger video 51)
 
@@ -48,7 +46,6 @@ These excerpts are muted and resized; source videos are licensed CC BY 3.0 by th
 
 - `split_squat.mp4` — [John Coleman](https://www.youtube.com/watch?v=YAl7_P5X-Pg).
 - `goblet_squat.mp4` — [David Kimmerle](https://www.youtube.com/watch?v=IkzC-EFch3g).
-- `romanian_deadlift.mp4` — [Lance Goyke](https://www.youtube.com/watch?v=4gvDmkwkfis).
 - `hip_thrust.mp4` — [Strength and Performance Stockport](https://www.youtube.com/watch?v=qiKrci3j2Sw).
 - `arnold_press.mp4` — [Lance Goyke](https://www.youtube.com/watch?v=OiolbUqJUnc).
 - `one_arm_dumbbell_row.mp4` — [Fitnessyard](https://www.youtube.com/watch?v=9VOqrs1XDEQ).
@@ -68,15 +65,33 @@ These excerpts are muted and resized; source videos are licensed CC BY 3.0 by th
 
 Clips by Goulart, CC BY-SA 4.0, resized and muted.
 
-- `lateral_raise.mp4` — [original video](https://wger.de/media/exercise-video/348/de69928a-8a35-4096-821c-1f46de5e0e03.MOV).
 - `hack_squat.mp4` — [original video](https://wger.de/media/exercise-video/375/effa7a81-dbdd-4014-83ee-ddf0fd835301.MOV).
 - `leg_press.mp4` — [original video](https://wger.de/media/exercise-video/371/6aae16b4-01b9-4eb4-935c-3250f84d2c59.MOV).
 - `dumbbell_bench_press.mp4` — [original video](https://wger.de/media/exercise-video/75/080c799b-8afd-4130-8d72-9cef0cd79f54.MOV).
 - `dumbbell_overhead_press.mp4` — [Colossus Fitness](https://commons.wikimedia.org/wiki/File:How_To_Properly_Dumbbell_Shoulder_Press.webm), CC BY 3.0, trimmed and muted.
-- `barbell_bench_press.mp4` — [Avid Fitness](https://www.youtube.com/watch?v=nU35lVLojjM), CC BY 3.0, excerpted and muted.
 - `back_extension.mp4` — [Fitnessyard](https://www.youtube.com/watch?v=1ZHDQK4UxXI), CC BY 3.0, excerpted and muted.
-- `lat_pulldown.mp4` — [Colossus Fitness](https://www.youtube.com/watch?v=ZxgD_89klTQ), CC BY 3.0, excerpted and muted.
-- `machine_chest_press.mp4` — [Avid Fitness](https://www.youtube.com/watch?v=oM7lwgPFXf8), CC BY 3.0, excerpted and muted.
 - `dumbbell_fly.mp4` — [Fitnessyard](https://www.youtube.com/watch?v=T-Ecfg7smog), CC BY 3.0, excerpted, resized and muted.
-- `machine_dip.mp4` — [David Kimmerle](https://www.youtube.com/watch?v=iZ9Oq8-cU4A), CC BY 3.0, excerpted, resized and muted.
 - `chest_supported_dumbbell_row.mp4` — [Colossus Fitness](https://www.youtube.com/watch?v=llFTFDwmGcw), CC BY 3.0, excerpted, resized and muted.
+
+## Trainer-sourced demonstrations
+
+- `single_arm_cable_pushdown.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7708890471463931166), excerpted from 00:18–00:21.5, muted and resized. Reuse license not specified; redistribution permission has not been established.
+- `pendulum_squat.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7709181162698149151), 00:22.7–00:25.8, muted and resized.
+- `machine_shoulder_press.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7701382178122255647), 00:24–00:27.3, muted and resized.
+- `pec_deck_fly.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7701382178122255647), 00:18.35–00:20.1, muted and resized.
+
+- `machine_dip.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7701382178122255647), 00:50–00:54.5, muted and resized.
+
+- `chest_supported_machine_row.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7710308813273894175), 00:23.25–00:27.05, muted and resized.
+- `single_arm_dumbbell_curl.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7691839780115500318), 00:09.95–00:12.5, muted and resized.
+- `lat_pulldown.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7693594021377166622), 00:16.55–00:18.15, muted and resized.
+
+- `romanian_deadlift.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7711506940282555678), 00:54.35–00:57.2, muted and resized.
+- `barbell_bench_press.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7692958930409983262), 00:10.75–00:12.08, muted and resized.
+
+- `leg_extension.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7711506940282555678), 00:19–00:23, muted and resized.
+- `hamstring_curl.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7711506940282555678), 00:31–00:34, muted and resized.
+- `standing_barbell_shoulder_press.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7700274050924416286), 00:00–00:02, muted and resized.
+- `machine_chest_press.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7692922078218947871), 00:56–01:01.5, muted and resized.
+
+These sources did not specify a reuse license; permission to redistribute has not been established. Text in the videos may show different sets and reps from the Drop50 plan.
