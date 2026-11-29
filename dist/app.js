@@ -1,9 +1,10 @@
 /* Drop50 v2 — UI. All data lives on this device (localStorage); see engine.js for program + progression logic. */
 "use strict";
 const E = window.Engine;
-const VERSION = "2026.11.09-1623";
+const VERSION = "2026.11.29-1133";
 let plan = null, state = null;
 const ui = { tab: "today", open: null, form: {}, demo: {}, sheet: null, rest: null, discardArmed: false, update: null };
+const customVideoURLs = new Map();
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const today = () => E.localISO();
@@ -255,10 +256,13 @@ function demoHTML(s, slot, keys) {
   const toggle = lifts.length > 1 ? `<div class="demo-toggle" role="group" aria-label="Exercise demo">
     ${lifts.map((lift, i) => `<button data-act="demo" data-slot="${slot}" data-v="${i}" aria-label="${"AB"[i]}. ${esc(lift.name)} demonstration" aria-pressed="${i === selected}">${"AB"[i]}</button>`).join("")}
   </div>` : "";
-  return mediaHTML(lifts[selected]) + toggle;
+  const lift = lifts[selected], custom = customVideoURLs.get(lift.id);
+  const controls = `<div class="custom-video-tools"><label class="pill video-picker">${custom ? "Replace my video" : "Use my video"}<input type="file" accept="video/*" data-custom-video="${esc(lift.id)}" hidden></label>${custom ? `<button class="pill" data-act="remove-custom-video" data-ex="${esc(lift.id)}">Use built-in demo</button>` : ""}</div><p class="custom-video-note">${custom ? "Your video is stored on this device." : "Choose a video saved on this device."}</p>`;
+  return toggle + mediaHTML(lift, custom) + controls;
 }
-function mediaHTML(x) {
-  if (x.clip) return `<div class="media local-clip"><video src="media/${esc(x.id)}.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${esc(x.name)} demonstration"></video><button class="clip-control" data-act="toggle-clip" aria-label="Play ${esc(x.name)} demonstration" title="Play demonstration"><span aria-hidden="true">▶</span></button></div><div class="clip-credit"><a href="${esc(x.clip_source)}" target="_blank" rel="noopener noreferrer">Video by ${esc(x.clip_author || "Goulart")}</a> · <a href="${esc(x.clip_license_url || "https://creativecommons.org/licenses/by-sa/4.0/")}" target="_blank" rel="noopener noreferrer">${esc(x.clip_license || "CC BY-SA 4.0")}</a> · trimmed and muted</div>`;
+function mediaHTML(x, custom) {
+  if (custom) return `<div class="local-clip"><div class="media"><video src="${esc(custom)}" muted loop playsinline disablepictureinpicture disableremoteplayback ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${esc(x.name)} demonstration"></video></div><button class="clip-control" data-act="toggle-clip" aria-label="Play ${esc(x.name)} demonstration"><span aria-hidden="true">▶</span></button></div>`;
+  if (x.clip) return `<div class="local-clip"><div class="media"><video src="media/${esc(x.id)}.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${esc(x.name)} demonstration"></video></div><button class="clip-control" data-act="toggle-clip" aria-label="Play ${esc(x.name)} demonstration" title="Play demonstration"><span aria-hidden="true">▶</span></button></div><div class="clip-credit"><a href="${esc(x.clip_source)}" target="_blank" rel="noopener noreferrer">Video by ${esc(x.clip_author || "Goulart")}</a> · <a href="${esc(x.clip_license_url || "https://creativecommons.org/licenses/by-sa/4.0/")}" target="_blank" rel="noopener noreferrer">${esc(x.clip_license || "CC BY-SA 4.0")}</a> · trimmed and muted</div>`;
   if (!x.frames) return `<div class="media demo-missing"><b>${esc(x.name)}</b><span>Follow the form tips below</span></div>`;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, step = x.frames === 3 ? 0.9 : 1.1;
   return `<div class="media ${still ? "" : "play"} ${x.frames === 2 ? "f2" : ""}" style="--dur:${step * x.frames}s;--step:${step}s" data-act="media" role="img" aria-label="${esc(x.name)} pose guide">
@@ -483,11 +487,11 @@ function settingsSheet() {
     <div class="stack"><button class="cta" data-act="save-settings">Save settings</button></div>
     <div class="section"><h2 style="font-size:17px">Apple Health</h2></div>
     <div class="group"><button class="row" style="width:100%;text-align:left" data-act="health-setup"><span class="grow">Set up Health sync<div class="sub">${state.healthSyncAt ? `Last synced ${fmtDate(E.localISO(new Date(state.healthSyncAt)))}` : "Steps, weight and food from Apple Health"}</div></span>${CHEV}</button></div>
-    <div class="section"><h2 style="font-size:17px">Your data</h2></div>
+    <div class="section"><h2 style="font-size:17px">Your data</h2><p class="foot">Your personal exercise videos stay on this device and are not included in the JSON backup. Keep copies of the original videos.</p></div>
     <div class="group">
       <button class="row" style="width:100%;text-align:left" data-act="backup"><span class="grow">Save a backup to Files<div class="sub">${state.lastBackupAt ? `Last backup ${fmtDate(E.localISO(new Date(state.lastBackupAt)))}` : "No backup yet"}</div></span>${CHEV}</button>
       <label class="row" style="width:100%"><span class="grow">Restore from a backup<div class="sub">Replaces what's on this phone</div></span>${CHEV}<input type="file" id="restore" accept=".json,application/json,text/plain" hidden></label>
-      <button class="row" style="width:100%;text-align:left;color:var(--danger)" data-act="erase"><span class="grow">${ui.discardArmed ? "Tap again to erase everything" : "Erase all data"}<div class="sub">Use this after your test week</div></span></button>
+      <button class="row" style="width:100%;text-align:left;color:var(--danger)" data-act="erase"><span class="grow">${ui.discardArmed ? "Tap again to erase workout data" : "Erase workout data"}<div class="sub">Workout logs and settings only; personal videos remain on this device.</div></span></button>
     </div>
     <p class="foot" style="margin-top:14px">${esc(plan.media_credit)} <a href="https://github.com/yuhonas/free-exercise-db" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://github.com/Sikasso/Drop50/blob/main/docs/MEDIA_SOURCES.md" target="_blank" rel="noopener noreferrer">All sources</a></p>`);
 }
@@ -710,6 +714,12 @@ const actions = {
     if (video.paused) video.play().catch(() => syncClipControl(video));
     else video.pause();
   },
+  "remove-custom-video": async (b) => {
+    const id = b.dataset.ex;
+    if (!window.confirm(`Remove your video for ${ex(id).name} and use the built-in demo?`)) return;
+    try { await CustomVideos.remove(id); URL.revokeObjectURL(customVideoURLs.get(id)); customVideoURLs.delete(id); render(); toast("Built-in demo restored"); }
+    catch { toast("Couldn't remove video. Please try again."); }
+  },
   demo: (b) => {
     const s = active(), slot = b.dataset.slot, v = Number(b.dataset.v);
     const demo = b.closest(".demo");
@@ -760,6 +770,10 @@ function syncClipControl(video) {
   button.title = `${playing ? "Pause" : "Play"} demonstration`;
   button.querySelector("span").textContent = playing ? "Ⅱ" : "▶";
 }
+document.addEventListener("error", (event) => {
+  const video = event.target;
+  if (video.matches?.('.local-clip video') && video.currentSrc.startsWith('blob:')) toast("This video can't play here. Choose another file or use the built-in demo.");
+}, true);
 ["play", "pause", "ended"].forEach((type) => document.addEventListener(type, (event) => {
   if (event.target.matches?.(".local-clip video")) syncClipControl(event.target);
 }, true));
@@ -772,6 +786,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("input", (e) => { if (e.target.id === "swap-search") renderSwapList(); });
 document.addEventListener("change", (e) => {
   const i = e.target;
+  if (i.dataset.customVideo) return importCustomVideo(i);
   if (i.id === "restore") return restore(i);
   if (i.id === "swap-group" || i.id === "swap-gear") return renderSwapList();
   if (i.dataset.f && i.dataset.k) setField(i.dataset.k, +i.dataset.i, i.dataset.f, i.value.replace(",", "."));
@@ -791,11 +806,32 @@ document.addEventListener("visibilitychange", () => {
   checkPendingSync();
 });
 
+async function importCustomVideo(input) {
+  const file = input.files?.[0], id = input.dataset.customVideo;
+  if (!file) return;
+  if (file.type && !file.type.startsWith("video/")) { input.value = ""; return toast("Choose a video file"); }
+  try {
+    await CustomVideos.put(id, file);
+    if (customVideoURLs.has(id)) URL.revokeObjectURL(customVideoURLs.get(id));
+    customVideoURLs.set(id, URL.createObjectURL(file));
+    render(); toast("Video saved on this device");
+  } catch (error) {
+    input.value = "";
+    toast(error?.name === "QuotaExceededError" ? "Not enough device storage for this video" : "Couldn't save video on this device");
+  }
+}
+
 /* ================= boot ================= */
 async function boot() {
   load();
   try { plan = await (await fetch("plan.json")).json(); }
   catch { $("#app").innerHTML = `<p class="empty">Drop50 needs one online visit to download your plan. Connect and reopen.</p>`; return; }
+  try {
+    await Promise.all(plan.exercises.map(async (x) => {
+      const blob = await CustomVideos.get(x.id);
+      if (blob) customVideoURLs.set(x.id, URL.createObjectURL(blob));
+    }));
+  } catch { toast("Personal videos are unavailable on this device"); }
   if (active() && minutesSince(active().startedAt) < 12 * 60) ui.workoutOpen = true;
   render();
   checkPendingSync(); // app may have been unloaded while Shortcuts ran

@@ -1,7 +1,7 @@
 /* Drop50 service worker: offline-first app shell. Bump VERSION on every deploy (tools/release.sh does it). */
-const VERSION = "2026.11.09-1623";
+const VERSION = "2026.11.29-1133";
 const CACHE = `drop50-${VERSION}`;
-const SHELL = ["./", "index.html", "styles.css", "engine.js", "app.js", "plan.json", "manifest.webmanifest",
+const SHELL = ["./", "index.html", "styles.css", "engine.js", "custom-videos.js", "app.js", "plan.json", "manifest.webmanifest",
   "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png"];
 // cache:'reload' skips the HTTP cache so a new version never mixes in stale files
 const put = (c, u) => fetch(new Request(u, { cache: "reload" })).then((r) => { if (r.ok) return c.put(u, r); throw new Error(`${u} ${r.status}`); });

@@ -423,3 +423,15 @@ body.in-workout .toast { bottom: calc(var(--bot) + 84px); }
 .reps { grid-template-columns:44px minmax(0,1fr) 44px; }
 @media(max-width:390px) { .reps { grid-template-columns:44px minmax(0,1fr) 44px; } }
 .clip-control { position:absolute; left:10px; bottom:10px; z-index:2; display:grid; place-items:center; min-width:44px; min-height:44px; border-radius:50%; background:rgba(0,0,0,.72); color:#fff; font-size:17px; }
+
+/* Keep the entire source frame visible and controls clear of the movement. */
+.guidance .local-clip .media { background:#101010; }
+.local-clip video { display:block; object-fit:contain; filter:saturate(.8) brightness(1.04); }
+.demo-toggle { position:static; width:max-content; margin:0 0 8px; background:#242424; }
+.clip-control { position:static; display:flex; gap:8px; width:auto; min-height:44px; margin-top:8px; padding:0 14px; border-radius:12px; background:#242424; font-size:14px; }
+.clip-control::after { content:'Play / pause'; }
+
+.custom-video-tools { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.video-picker { display:inline-flex; align-items:center; cursor:pointer; background:#242424; font-size:14px; }
+.custom-video-tools button { background:#242424; font-size:14px; }
+.custom-video-note { margin:6px 0 0; color:var(--t2); font-size:12px; }
