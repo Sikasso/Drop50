@@ -1,7 +1,7 @@
 /* Drop50 v2 — UI. All data lives on this device (localStorage); see engine.js for program + progression logic. */
 "use strict";
 const E = window.Engine;
-const VERSION = "2026.11.29-1800";
+const VERSION = "2026.12.23-2334";
 let plan = null, state = null;
 const ui = { tab: "today", open: null, form: {}, demo: {}, sheet: null, rest: null, discardArmed: false, update: null };
 const $ = (s, r = document) => r.querySelector(s);
@@ -37,6 +37,8 @@ const colorVar = (key) => `--c:var(--${slotOf(key)})`;
 const incFor = (id) => state.inc[id] || ex(id).inc;
 const unit = (x) => (x.basis === "each" ? "lb ea" : x.basis === "added" ? "+lb" : "lb");
 const active = () => E.activeSession(state);
+const gymId = () => { const s = active(); return s ? s.gym || "full" : state.gym; };
+const gymButton = () => `<button class="gym-btn" data-act="gym" aria-label="Change gym, current gym ${esc(E.gym(plan, gymId()).label)}">${esc(E.gym(plan, gymId()).label)} ${DOWN}</button>`;
 const plannedFocus = (seq) => state.nextFocus?.seq === seq ? state.nextFocus.id : "full";
 const rotationLabel = (tpl) => `W${tpl.week} D${tpl.day}`;
 const focusButton = (label) => `<button class="focus-title" data-act="focus" aria-label="Change workout focus, current focus ${esc(label)}">${esc(label)} ${DOWN}</button>`;
@@ -50,7 +52,8 @@ const setsTxt = (entry) => E.doneSets(entry).map((s) => `${n(s.w) ? fmtN(n(s.w))
 function targetsFor(session, key) {
   const entry = session.entries[key], x = ex(entry.ex);
   const hist = E.exposures(state, entry.ex, session.id);
-  return { hist, t: E.liveTargets(entry, E.suggest(entry.presc, hist, incFor(entry.ex), x.basis), incFor(entry.ex)) };
+  const t = E.liveTargets(entry, E.suggest(entry.presc, hist, incFor(entry.ex), x.basis), incFor(entry.ex));
+  return { hist, t: E.capTargets(t, entry.presc, x.gear === "Dumbbell" ? E.gym(plan, session.gym).dumbbell_max : null) };
 }
 function entryProgress(entry) { const d = entry.sets.filter((s) => s.done).length; return { d, of: entry.sets.length }; }
 function blockKeys(session, block) { return Object.keys(session.entries).filter((k) => E.blockOfKey(k) === block); }
@@ -127,7 +130,7 @@ function todayView() {
   const blocks = s ? slotsOf(s).map((block) => {
     const entries = blockKeys(s, block).map((k) => s.entries[k]);
     return { slot: slotOf(block), ex: entries.map((e) => e.ex), presc: entries.map((e) => e.presc), label: blockLabel(s, block), done: blockDone(s, block) };
-  }) : (focus.blocks || tpl.blocks).map((b) => ({
+  }) : E.lineup(plan, state.gym, focus.blocks || tpl.blocks).map((b) => ({
     ...b, presc: [E.prescription(plan, ph.index, b.slot)], label: plan.slots[b.slot].label,
   }));
   const rows = blocks.map((b) => {
@@ -143,7 +146,7 @@ function todayView() {
   ${installHint()}${updateBanner()}
   ${stale ? `<div class="banner"><p>You have an unfinished workout from ${fmtDate(s.date)}.</p><div class="acts"><button class="pill" data-act="resume">Resume</button><button class="pill" data-act="end">Save as finished</button><button class="pill" data-act="discard-sheet">Discard</button></div></div>` : ""}
   <section class="hero" aria-label="Today's workout">
-    <div class="hero-top"><div><div class="hero-kicker">${kicker}</div><h2>${focusButton(`${focus.label} · ${rotationLabel(tpl)}`)}</h2></div>
+    <div class="hero-top"><div><div class="hero-kicker">${kicker} · ${gymButton()}</div><h2>${focusButton(`${focus.label} · ${rotationLabel(tpl)}`)}</h2></div>
       </div>
     <div class="hero-summary">${exerciseCount} exercises · ${s && s.focusChanged ? "includes saved work" : `about ${focus.minutes} min`}</div>
     <button class="cta" data-act="${s ? "resume" : "start"}">${s ? `Resume workout · ${progress}/${total} sets` : "Start workout"}</button>
@@ -211,7 +214,7 @@ function renderWorkout() {
   root.innerHTML = `
     <div class="wk-bar"><div class="wk-row">
       <button class="round-btn" data-act="minimize" aria-label="Back to Today">${DOWN}</button>
-      <div class="wk-title"><b>${focusButton(`${E.focus(plan, s.focus).label} · ${rotationLabel(tpl)}`)}</b><span class="num" id="elapsed">${minutesSince(s.startedAt)} min</span></div>
+      <div class="wk-title"><b>${focusButton(`${E.focus(plan, s.focus).label} · ${rotationLabel(tpl)}`)}</b><span class="wk-sub"><span class="num" id="elapsed">${minutesSince(s.startedAt)} min</span> · ${gymButton()}</span></div>
       <button class="round-btn" data-act="wk-menu" aria-label="Workout options">${MORE}</button></div>
       <div class="strip">${strip}</div></div>
     <div class="wk-body">${slots.map((sl) => cardHTML(s, sl)).join("")}
@@ -316,7 +319,7 @@ setInterval(() => {
 
 /* ================= workout actions ================= */
 function startWorkout() {
-  const seq = E.nextSeq(state), s = E.newSession(plan, seq, state.profile.startDate, today());
+  const seq = E.nextSeq(state), s = E.newSession(plan, seq, state.profile.startDate, today(), Date.now(), state.gym);
   E.setFocus(plan, s, plannedFocus(seq));
   state.sessions.push(s); save();
   ui.workoutOpen = true; ui.open = null; ui.form = {}; ui.demo = {};
@@ -422,6 +425,19 @@ function setFocus(id) {
   state.nextFocus = { seq, id };
   save(); closeSheet(); render();
 }
+function gymSheet() {
+  const current = gymId(), s = active();
+  const saved = s && Object.values(s.entries).some(E.hasSetData);
+  openSheet(`<h2>Where are you training?</h2><p class="lede">${saved ? "Exercises with entered sets will stay. The rest change to fit this gym." : "Your workouts only use what this gym has."}</p>
+    <div class="group">${Object.entries(plan.gyms).map(([id, gym]) => `<button class="row sheet-row" data-act="set-gym" data-v="${id}" aria-pressed="${id === current}"><span class="grow">${esc(gym.label)}<span class="sub">${esc(gym.summary)}</span></span>${id === current ? '<span class="tag live">Selected</span>' : CHEV}</button>`).join("")}</div>`);
+}
+function setGym(id) {
+  if (!Object.hasOwn(plan.gyms, id)) return;
+  const s = active();
+  if (s && E.setGym(plan, s, id)) { ui.open = null; ui.form = {}; ui.demo = {}; ui.rest = null; }
+  state.gym = id;
+  save(); closeSheet(); render(); toast(`Training at ${E.gym(plan, id).label.toLowerCase()}`);
+}
 function swapSheet(block, key, group) {
   const s = active(); if (!s) return;
   const keys = blockKeys(s, block), available = keys.filter((k) => !E.hasSetData(s.entries[k]));
@@ -436,7 +452,7 @@ function swapSheet(block, key, group) {
     <label class="swap-search"><span>Search exercises</span><input id="swap-search" type="search" placeholder="Name or equipment" autocomplete="off"></label>
     <div class="swap-selects">
       <label>Muscle group<select id="swap-group">${options([["all", "All groups"], ...Object.entries(plan.groups)], group)}</select></label>
-      <label>Equipment<select id="swap-gear">${options([["all", "All equipment"], ...gear.map((x) => [x, x])], "all")}</select></label>
+      <label>Equipment<select id="swap-gear">${options([...(E.gym(plan, s.gym).equipment ? [["here", "At this gym"]] : []), ["all", "All equipment"], ...gear.map((x) => [x, x])], E.gym(plan, s.gym).equipment ? "here" : "all")}</select></label>
     </div>
     <div class="group" id="swap-list" data-k="${key}"></div>`);
   renderSwapList();
@@ -444,7 +460,7 @@ function swapSheet(block, key, group) {
 function renderSwapList() {
   const list = $("#swap-list"), key = list.dataset.k, cur = active()?.entries[key]?.ex;
   const group = $("#swap-group").value, gear = $("#swap-gear").value, query = $("#swap-search").value.trim().toLowerCase();
-  const choices = plan.exercises.filter((x) => (group === "all" || x.group === group) && (gear === "all" || x.gear === gear) && (!query || `${x.name} ${x.gear} ${plan.groups[x.group]}`.toLowerCase().includes(query)));
+  const choices = plan.exercises.filter((x) => (group === "all" || x.group === group) && (gear === "all" || (gear === "here" ? E.available(plan, active()?.gym, x.id) : x.gear === gear)) && (!query || `${x.name} ${x.gear} ${plan.groups[x.group]}`.toLowerCase().includes(query)));
   list.innerHTML = choices.map((x) => {
     const last = E.exposures(state, x.id)[0];
     const detail = [plan.groups[x.group], x.gear, last ? `Last ${setsTxt(last.entry)}` : "New to your log"].join(" · ");
@@ -465,8 +481,8 @@ function menuSheet() {
 }
 function sessionPreview(seq) {
   const tpl = plan.rotation[seq];
-  openSheet(`<h2>Full body</h2><p class="lede">${rotationLabel(tpl)} of the 3-week rotation.</p>
-    <div class="group">${tpl.blocks.map((b) => `<div class="row" style="${colorVar(b.slot)}"><span class="dot-c"></span><span class="grow">${b.ex.map((i) => esc(ex(i).name)).join(" + ")}<div class="sub">${esc(plan.slots[b.slot].label)}${b.slot === "X" ? " · optional" : ""}</div></span></div>`).join("")}</div>`);
+  openSheet(`<h2>Full body</h2><p class="lede">${rotationLabel(tpl)} of the 3-week rotation, ${esc(E.gym(plan, state.gym).label.toLowerCase())}.</p>
+    <div class="group">${E.lineup(plan, state.gym, tpl.blocks).map((b) => `<div class="row" style="${colorVar(b.slot)}"><span class="dot-c"></span><span class="grow">${b.ex.map((i) => esc(ex(i).name)).join(" + ")}<div class="sub">${esc(plan.slots[b.slot].label)}${b.slot === "X" ? " · optional" : ""}</div></span></div>`).join("")}</div>`);
 }
 function settingsSheet() {
   const p = state.profile, f = (label, key, val, type = "number", mode = "numeric") => `<label class="row field-row"><span class="grow">${label}</span><input name="${key}" type="${type}" ${type === "number" ? `inputmode="${mode}"` : ""} value="${esc(val)}"></label>`;
@@ -664,7 +680,7 @@ function planView() {
   <div class="months">${plan.phases.map((m, i) => `<article class="month ${i === ph.index && !ph.preview ? "now" : ""}"><div class="month-top"><h3>Month ${m.month}: ${esc(m.name)}</h3><span class="when">${fmtDate(E.addDays(start, i * 28), { month: "short", day: "numeric" })}${i < 2 ? ` – ${fmtDate(E.addDays(start, i * 28 + 27), { month: "short", day: "numeric" })}` : " on"}</span></div><p>${esc(m.summary)}</p><ul>${m.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul></article>`).join("")}</div>
   <div class="section"><h2>Rotation</h2><span class="aside">3 weeks, then repeat</span></div>
   <div class="rot"><span></span>${["Day 1", "Day 2", "Day 3"].map((d) => `<span class="h" style="justify-content:center">${d}</span>`).join("")}
-    ${[0, 1, 2].map((w) => `<span class="h">Week ${w + 1}</span>${[0, 1, 2].map((d) => { const i = w * 3 + d, t = plan.rotation[i]; return `<button class="c ${i === nextSeq ? "next" : ""}" data-act="preview" data-seq="${i}"><span class="bars">${t.blocks.filter((b) => b.slot !== "X").map((b) => `<i style="--c:var(--${b.slot})"></i>`).join("")}</span><b>${esc(ex(t.blocks[0].ex[0]).name.replace("Dumbbell ", "DB "))}</b><span>${esc(ex(t.blocks[3].ex[0]).name.replace("Dumbbell ", "DB "))}</span></button>`; }).join("")}`).join("")}</div>
+    ${[0, 1, 2].map((w) => `<span class="h">Week ${w + 1}</span>${[0, 1, 2].map((d) => { const i = w * 3 + d, t = plan.rotation[i], blocks = E.lineup(plan, state.gym, t.blocks); return `<button class="c ${i === nextSeq ? "next" : ""}" data-act="preview" data-seq="${i}"><span class="bars">${t.blocks.filter((b) => b.slot !== "X").map((b) => `<i style="--c:var(--${b.slot})"></i>`).join("")}</span><b>${esc(ex(blocks[0].ex[0]).name.replace("Dumbbell ", "DB "))}</b><span>${esc(ex(blocks[3].ex[0]).name.replace("Dumbbell ", "DB "))}</span></button>`; }).join("")}`).join("")}</div>
   <div class="legend">${["A", "B", "C", "D", "E", "F"].map((s) => `<span style="${colorVar(s)}"><i class="dot-c"></i>${esc(plan.slots[s].label)}</span>`).join("")}</div>
   <div class="section"><h2>Food</h2><span class="aside">${p.calories.toLocaleString()} kcal / day</span></div>
   <div class="group"><div class="row"><span class="grow">${esc(plan.diet.headline)}<div class="sub">Target = maintenance minus ${plan.diet.deficit[0]}–${plan.diet.deficit[1]}. Your 3-week weight trend tells you if ${p.calories.toLocaleString()} is right.</div></span></div></div>
@@ -695,6 +711,8 @@ const actions = {
   },
   guide: (b) => { ui.form[b.dataset.slot] = b.dataset.v === "form"; refreshCard(b.dataset.slot); },
   focus: () => focusSheet(),
+  gym: () => gymSheet(),
+  "set-gym": (b) => setGym(b.dataset.v),
   "set-focus": (b) => setFocus(b.dataset.v),
   swap: (b) => swapSheet(b.dataset.slot, b.dataset.k, b.dataset.group),
   "do-swap": (b) => {

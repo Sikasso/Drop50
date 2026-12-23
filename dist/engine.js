@@ -33,25 +33,69 @@
   E.focus = (plan, id) => Object.hasOwn(plan.focuses, id) ? plan.focuses[id] : plan.focuses.full;
   E.hasSetData = (entry) => entry.sets.some((s) => s.done || s.w != null && s.w !== "" || s.r != null && s.r !== "");
 
-  function newEntry(plan, phase, slot, ex) {
+  function newEntry(plan, phase, slot, ex, planned = ex) {
     const presc = E.prescription(plan, phase, slot);
-    return { ex, presc, scheme: E.schemeOf(presc), sets: presc.map(() => ({ w: "", r: "", done: false })) };
+    const entry = { ex, presc, scheme: E.schemeOf(presc), sets: presc.map(() => ({ w: "", r: "", done: false })) };
+    if (planned !== ex) entry.planned = planned; // what the program asked for before the gym swapped it
+    return entry;
   }
+
+  /* ---------- gyms ---------- */
+  E.gym = (plan, id) => Object.hasOwn(plan.gyms, id) ? plan.gyms[id] : plan.gyms.full;
+  E.available = (plan, gymId, exId) => {
+    const have = E.gym(plan, gymId).equipment;
+    return !have || E.exercise(plan, exId).needs.every((tag) => have.includes(tag));
+  };
+  // The exercise to do at this gym in place of `id`, skipping ones already in the workout. null if nothing fits.
+  E.substitute = (plan, gymId, id, taken = new Set()) => {
+    if (E.available(plan, gymId, id)) return id;
+    return (plan.swaps[id] || []).find((alt) => !taken.has(alt) && E.available(plan, gymId, alt)) || null;
+  };
+  // Program blocks rewritten for a gym. Each block keeps `planned`, the original ids, in the same order as `ex`.
+  E.lineup = (plan, gymId, blocks) => {
+    const taken = new Set(blocks.flatMap((b) => b.ex).filter((id) => E.available(plan, gymId, id)));
+    return blocks.map((b) => {
+      const ex = [], planned = [];
+      for (const id of b.ex) {
+        const next = E.substitute(plan, gymId, id, taken);
+        if (!next) continue;
+        taken.add(next); ex.push(next); planned.push(id);
+      }
+      return { ...b, ex, planned };
+    }).filter((b) => b.ex.length);
+  };
+
+  // Mid-workout gym change: entries with entered sets stay, the rest are re-picked for the new gym.
+  E.setGym = (plan, session, gymId) => {
+    if (session.completedAt || !Object.hasOwn(plan.gyms, gymId) || session.gym === gymId) return false;
+    const taken = new Set(Object.values(session.entries).filter(E.hasSetData).map((e) => e.ex));
+    for (const [key, entry] of Object.entries(session.entries)) {
+      if (E.hasSetData(entry)) continue;
+      const planned = entry.planned || entry.ex;
+      const next = E.substitute(plan, gymId, planned, taken);
+      if (!next) { delete session.entries[key]; continue; }
+      taken.add(next);
+      const slot = entry.restSlot || E.blockOfKey(key)[0];
+      session.entries[key] = { ...newEntry(plan, session.phase, slot, next, planned), ...(entry.restSlot ? { restSlot: entry.restSlot } : {}) };
+    }
+    session.gym = gymId;
+    return true;
+  };
 
   E.setFocus = (plan, session, id) => {
     if (session.completedAt || !Object.hasOwn(plan.focuses, id) || (session.focus || "full") === id) return false;
-    const blocks = E.focus(plan, id).blocks || E.template(plan, session.seq).blocks;
+    const blocks = E.lineup(plan, session.gym, E.focus(plan, id).blocks || E.template(plan, session.seq).blocks);
     const entries = Object.fromEntries(Object.entries(session.entries).filter(([, entry]) => E.hasSetData(entry)));
     const retained = new Set(Object.values(entries).map((entry) => entry.ex));
     const used = new Set(Object.keys(entries).map(E.blockOfKey));
-    for (const { slot, ex } of blocks) {
+    for (const { slot, ex, planned } of blocks) {
       let block = slot;
       while (used.has(block)) block += "-next";
-      const missing = ex.filter((id) => !retained.has(id));
+      const missing = ex.map((id, i) => [id, planned[i]]).filter(([id]) => !retained.has(id));
       if (missing.length) used.add(block);
-      missing.forEach((id, i) => {
+      missing.forEach(([id, original], i) => {
         const key = missing.length > 1 ? `${block}${i + 1}` : block;
-        entries[key] = newEntry(plan, session.phase, slot, id);
+        entries[key] = newEntry(plan, session.phase, slot, id, original);
       });
     }
     Object.assign(session, { focus: id, entries });
@@ -65,15 +109,15 @@
     return true;
   };
 
-  E.newSession = (plan, seq, startDate, date, now = Date.now()) => {
+  E.newSession = (plan, seq, startDate, date, now = Date.now(), gym = "full") => {
     const tpl = E.template(plan, seq), phase = E.phaseFor(plan, startDate, date), entries = {};
-    for (const b of tpl.blocks) {
+    for (const b of E.lineup(plan, gym, tpl.blocks)) {
       b.ex.forEach((ex, i) => {
         const key = b.ex.length > 1 ? `${b.slot}${i + 1}` : b.slot;
-        entries[key] = newEntry(plan, phase.index, b.slot, ex);
+        entries[key] = newEntry(plan, phase.index, b.slot, ex, b.planned[i]);
       });
     }
-    return { id: `s${now.toString(36)}`, seq, tpl: tpl.id, phase: phase.index, date, startedAt: new Date(now).toISOString(), completedAt: null, entries };
+    return { id: `s${now.toString(36)}`, seq, tpl: tpl.id, phase: phase.index, date, gym, startedAt: new Date(now).toISOString(), completedAt: null, entries };
   };
 
   // Sequence advances only on sessions that were completed or ended early (never on discard or skip-a-day).
@@ -161,6 +205,13 @@
     return { sets, note, kind: up ? "up" : "reps" };
   };
 
+  // Never suggest a dumbbell heavier than the gym has; hold the weight and ask for reps instead.
+  E.capTargets = (targets, presc, max) => {
+    if (!max || !targets.sets.some((t) => t.w > max)) return targets;
+    return { ...targets, kind: "reps", note: `Dumbbells here top out at ${max} lb — push the reps.`,
+      sets: targets.sets.map((t, i) => (t.w > max ? { w: max, r: presc[i].max } : t)) };
+  };
+
   // Live back-off: once set 1 has a real weight, unfilled later sets in an RPT entry follow it.
   // Straight sets: unfilled later sets follow the weight he actually used on the set before.
   E.liveTargets = (entry, targets, inc) => {
@@ -226,6 +277,7 @@
   E.STORE = "drop50.v2";
   E.defaultState = (today = E.localISO()) => ({
     v: 2,
+    gym: "home",
     profile: { age: 36, height: 70, startWeight: 255, goalWeight: 205, startDate: today <= "2026-10-19" ? "2026-10-19" : E.nextMonday(today), days: [1, 3, 5], calories: 2400, protein: 180, stepGoal: 10000, shortcutName: "Drop50 Sync" },
     inc: {},
     logs: {},

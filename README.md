@@ -11,6 +11,8 @@ Static site on GitHub Pages; data stays on the phone.
 3. After workouts, tap **Save a backup to Files** now and then (Settings → Your data). Restore from the same place.
 4. Settings → **Erase all data** clears test entries before the real start date.
 
+Gyms: tap the gym name on Today to choose where you're training. To add one, list its equipment in `GYMS` in `tools/build_plan.py` and regenerate `dist/plan.json`.
+
 Apple Health: build a "Drop50 Sync" shortcut that copies `drop50 steps=… weight=…` (Settings → Apple Health has the steps and the name field). Pull down on Today or tap the sync icon; Drop50 runs the shortcut and imports the numbers when you return.
 
 New versions install in the background; Today shows **Update now** when one is ready.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Gym picker
+- Pick where you're training from Today or the workout screen. Home gym is the default; its workouts and swaps only use equipment that is there (e.g. goblet squat for pendulum squat, dumbbell bench for barbell bench).
+- Full gym keeps the trainer's original lineup. Logged sets stay if you change gym mid-workout.
+- Dumbbell targets at home stop at 50 lb and ask for more reps instead.
+
 ## 2026-10-14 — Tap a day
 - Tap any day in This week to see its steps, weight, calories burned, protein and workout; tiles edit that day. Back to today returns.
 - `calories=` / `kcal=` from the shortcut now count as calories burned (food calories only via `dietary=`). Protein bar and weight decimals fixed.
