@@ -292,6 +292,66 @@ for exercise in EX:
     if exercise["id"] in legacy_gear:
         exercise["gear"] = legacy_gear[exercise["id"]]
 
+# Equipment each exercise needs. A gym lists what it has; anything it can't support is replaced
+# by the first workable entry in SWAPS. To add a gym, add one entry to GYMS.
+NEEDS = {
+    "dumbbells": "split_squat goblet_squat romanian_deadlift dumbbell_curl hammer_curl dumbbell_overhead_extension lateral_raise single_arm_dumbbell_curl dumbbell_floor_press dumbbell_reverse_lunge dumbbell_calf_raise dumbbell_reverse_fly",
+    "dumbbells bench": "dumbbell_overhead_press arnold_press dumbbell_bench_press incline_dumbbell_press one_arm_dumbbell_row incline_dumbbell_curl dumbbell_fly chest_supported_dumbbell_row dumbbell_concentration_curl dumbbell_skull_crusher",
+    "kettlebells": "kettlebell_floor_press kettlebell_goblet_squat kettlebell_deadlift kettlebell_overhead_press kettlebell_curl kettlebell_overhead_extension",
+    "kettlebells bench": "kettlebell_row",
+    "press_machine": "machine_shoulder_press machine_chest_press",
+    "high_pulley": "lat_pulldown close_grip_pulldown single_arm_cable_pushdown",
+    "high_pulley rope": "rope_pushdown overhead_rope_extension",
+    "low_row": "seated_cable_row",
+    "leg_extension": "leg_extension",
+    "leg_curl": "hamstring_curl",
+    "barbell": "standing_barbell_shoulder_press",
+    "barbell bench": "hip_thrust",
+    "barbell bench rack": "barbell_bench_press",
+    "leg_press": "leg_press",
+    "hack_squat": "hack_squat",
+    "pendulum_squat": "pendulum_squat",
+    "back_extension": "back_extension",
+    "dip_machine": "machine_dip",
+    "row_machine": "chest_supported_machine_row",
+    "pec_deck": "pec_deck_fly",
+}
+needs = {id: tags.split() for tags, ids in NEEDS.items() for id in ids.split()}
+for exercise in EX:
+    exercise["needs"] = needs[exercise["id"]]
+
+SWAPS = {id: alternatives.split() for id, alternatives in {
+    "pendulum_squat": "goblet_squat split_squat dumbbell_reverse_lunge kettlebell_goblet_squat",
+    "hack_squat": "goblet_squat split_squat",
+    "leg_press": "goblet_squat split_squat",
+    "romanian_deadlift": "kettlebell_deadlift",
+    "hip_thrust": "romanian_deadlift kettlebell_deadlift",
+    "back_extension": "romanian_deadlift kettlebell_deadlift",
+    "machine_shoulder_press": "dumbbell_overhead_press arnold_press kettlebell_overhead_press",
+    "standing_barbell_shoulder_press": "dumbbell_overhead_press arnold_press kettlebell_overhead_press",
+    "machine_chest_press": "dumbbell_bench_press incline_dumbbell_press dumbbell_floor_press",
+    "barbell_bench_press": "dumbbell_bench_press incline_dumbbell_press dumbbell_floor_press",
+    "pec_deck_fly": "dumbbell_fly incline_dumbbell_press",
+    "lat_pulldown": "close_grip_pulldown one_arm_dumbbell_row",
+    "close_grip_pulldown": "lat_pulldown one_arm_dumbbell_row",
+    "seated_cable_row": "chest_supported_dumbbell_row one_arm_dumbbell_row",
+    "chest_supported_machine_row": "seated_cable_row chest_supported_dumbbell_row one_arm_dumbbell_row",
+    "machine_dip": "dumbbell_overhead_extension dumbbell_skull_crusher kettlebell_overhead_extension",
+    "single_arm_cable_pushdown": "dumbbell_overhead_extension dumbbell_skull_crusher",
+    "rope_pushdown": "single_arm_cable_pushdown dumbbell_overhead_extension",
+    "overhead_rope_extension": "dumbbell_overhead_extension dumbbell_skull_crusher",
+    "leg_extension": "dumbbell_reverse_lunge split_squat",
+    "hamstring_curl": "kettlebell_deadlift dumbbell_calf_raise",
+}.items()}
+
+# A gym without an "equipment" list has everything, so it gets the trainer's original lineup.
+GYMS = {
+    "home": {"label": "Home gym", "summary": "Matrix multi-station, adjustable bench, dumbbells up to 50 lb, kettlebells.",
+             "dumbbell_max": 50,
+             "equipment": "dumbbells kettlebells bench press_machine high_pulley low_row leg_extension leg_curl".split()},
+    "full": {"label": "Full gym", "summary": "Every machine and barbell. The trainer's original lineup."},
+}
+
 def focus(label, summary, minutes, **blocks):
     return dict(label=label, summary=summary, minutes=minutes,
                 blocks=[dict(slot=slot, ex=exercises.split()) for slot, exercises in blocks.items()])
@@ -369,6 +429,8 @@ plan = {
   "exercises": EX,
   "groups": GROUPS,
   "focuses": FOCUSES,
+  "gyms": GYMS,
+  "swaps": SWAPS,
   "pools": {"A": POOLS["A"] + ["goblet_squat"], "B": POOLS["B"], "C": POOLS["C"], "D": POOLS["D"],
             "E": POOLS["E"] + ["close_grip_pulldown"], "Fb": POOLS["Fb"], "Ft": POOLS["Ft"] + ["dumbbell_overhead_extension"], "X": ["lateral_raise", "hamstring_curl"]},
   "rotation": rotation,

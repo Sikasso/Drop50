@@ -251,7 +251,10 @@
    "group": "legs",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/371/6aae16b4-01b9-4eb4-935c-3250f84d2c59.MOV",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "leg_press"
+   ]
   },
   {
    "id": "hack_squat",
@@ -270,7 +273,10 @@
    "group": "legs",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/375/effa7a81-dbdd-4014-83ee-ddf0fd835301.MOV",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "hack_squat"
+   ]
   },
   {
    "id": "split_squat",
@@ -292,7 +298,10 @@
    "clip_author": "John Coleman",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "goblet_squat",
@@ -314,7 +323,10 @@
    "clip_author": "David Kimmerle",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "romanian_deadlift",
@@ -335,7 +347,10 @@
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
    "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "hip_thrust",
@@ -356,7 +371,11 @@
    "clip_author": "Strength and Performance Stockport",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Barbell"
+   "gear": "Barbell",
+   "needs": [
+    "barbell",
+    "bench"
+   ]
   },
   {
    "id": "back_extension",
@@ -377,7 +396,10 @@
    "clip_author": "Fitnessyard",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "back_extension"
+   ]
   },
   {
    "id": "dumbbell_overhead_press",
@@ -398,7 +420,11 @@
    "clip_author": "Colossus Fitness",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "machine_shoulder_press",
@@ -419,7 +445,10 @@
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
    "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "press_machine"
+   ]
   },
   {
    "id": "arnold_press",
@@ -440,7 +469,11 @@
    "clip_author": "Lance Goyke",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "dumbbell_bench_press",
@@ -458,7 +491,11 @@
    "group": "chest",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/75/080c799b-8afd-4130-8d72-9cef0cd79f54.MOV",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "incline_dumbbell_press",
@@ -476,7 +513,11 @@
    "group": "chest",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/537/b9c937e9-daeb-42a9-be8e-7a77e368478c.MOV",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "machine_chest_press",
@@ -497,7 +538,10 @@
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
    "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7692922078218947871",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "press_machine"
+   ]
   },
   {
    "id": "lat_pulldown",
@@ -518,7 +562,10 @@
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
    "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7693594021377166622",
-   "gear": "Cable"
+   "gear": "Cable",
+   "needs": [
+    "high_pulley"
+   ]
   },
   {
    "id": "seated_cable_row",
@@ -539,7 +586,10 @@
    "clip_author": "Paul Sandburg Fitness",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Cable"
+   "gear": "Cable",
+   "needs": [
+    "low_row"
+   ]
   },
   {
    "id": "one_arm_dumbbell_row",
@@ -561,7 +611,11 @@
    "clip_author": "Fitnessyard",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "close_grip_pulldown",
@@ -583,7 +637,10 @@
    "clip_author": "Colossus Fitness",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Cable"
+   "gear": "Cable",
+   "needs": [
+    "high_pulley"
+   ]
   },
   {
    "id": "dumbbell_curl",
@@ -602,7 +659,10 @@
    "group": "biceps",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/92/8bfb917c-3d0d-49b9-8073-5d7e01c1b894.MOV",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "hammer_curl",
@@ -621,7 +681,10 @@
    "group": "biceps",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/272/df069052-2173-4f24-855f-a0eebe729f24.MOV",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "incline_dumbbell_curl",
@@ -643,7 +706,11 @@
    "clip_author": "Avid Fitness",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "rope_pushdown",
@@ -665,7 +732,11 @@
    "clip_author": "Lance Goyke",
    "clip_license": "CC BY 3.0",
    "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "gear": "Cable"
+   "gear": "Cable",
+   "needs": [
+    "high_pulley",
+    "rope"
+   ]
   },
   {
    "id": "overhead_rope_extension",
@@ -684,7 +755,11 @@
    "group": "triceps",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/659/1f2eb3b6-3185-429f-8330-26dc88f39aff.MOV",
-   "gear": "Cable"
+   "gear": "Cable",
+   "needs": [
+    "high_pulley",
+    "rope"
+   ]
   },
   {
    "id": "machine_dip",
@@ -706,7 +781,10 @@
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
    "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "dip_machine"
+   ]
   },
   {
    "id": "dumbbell_overhead_extension",
@@ -726,7 +804,10 @@
    "group": "triceps",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/211/85f6eb25-a76c-409e-9af9-497794ac0dfb.MOV",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "lateral_raise",
@@ -744,7 +825,10 @@
    "group": "shoulders",
    "clip": true,
    "clip_source": "https://wger.de/media/exercise-video/348/de69928a-8a35-4096-821c-1f46de5e0e03.MOV",
-   "gear": "Dumbbell"
+   "gear": "Dumbbell",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "hamstring_curl",
@@ -765,7 +849,10 @@
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
    "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
-   "gear": "Machine"
+   "gear": "Machine",
+   "needs": [
+    "leg_curl"
+   ]
   },
   {
    "id": "leg_extension",
@@ -785,7 +872,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7711506940282555678",
+   "needs": [
+    "leg_extension"
+   ]
   },
   {
    "id": "standing_barbell_shoulder_press",
@@ -805,7 +895,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7700274050924416286",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7700274050924416286"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7700274050924416286",
+   "needs": [
+    "barbell"
+   ]
   },
   {
    "id": "chest_supported_machine_row",
@@ -825,7 +918,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7710308813273894175",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7710308813273894175"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7710308813273894175",
+   "needs": [
+    "row_machine"
+   ]
   },
   {
    "id": "single_arm_dumbbell_curl",
@@ -847,7 +943,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7691839780115500318",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7691839780115500318"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7691839780115500318",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "pendulum_squat",
@@ -867,7 +966,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7709181162698149151",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7709181162698149151"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7709181162698149151",
+   "needs": [
+    "pendulum_squat"
+   ]
   },
   {
    "id": "pec_deck_fly",
@@ -887,7 +989,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7701382178122255647",
+   "needs": [
+    "pec_deck"
+   ]
   },
   {
    "id": "single_arm_cable_pushdown",
@@ -909,7 +1014,10 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7708890471463931166",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7708890471463931166"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7708890471463931166",
+   "needs": [
+    "high_pulley"
+   ]
   },
   {
    "id": "barbell_bench_press",
@@ -930,7 +1038,12 @@
    "clip_source": "https://www.tiktok.com/@1bigten.fit/video/7692958930409983262",
    "clip_author": "Alex Fumbah",
    "clip_license": "Rights not specified",
-   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7692958930409983262"
+   "clip_license_url": "https://www.tiktok.com/@1bigten.fit/video/7692958930409983262",
+   "needs": [
+    "barbell",
+    "bench",
+    "rack"
+   ]
   },
   {
    "id": "dumbbell_floor_press",
@@ -951,7 +1064,10 @@
    "clip_source": "https://www.youtube.com/watch?v=HaCcFcWwlI4",
    "clip_author": "Lance Goyke",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "dumbbell_fly",
@@ -971,7 +1087,11 @@
    "clip_source": "https://www.youtube.com/watch?v=T-Ecfg7smog",
    "clip_author": "Fitnessyard",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "kettlebell_floor_press",
@@ -992,7 +1112,10 @@
    "clip_source": "https://www.youtube.com/watch?v=nROrDDlXg30",
    "clip_author": "Cavemantraining",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells"
+   ]
   },
   {
    "id": "dumbbell_reverse_lunge",
@@ -1013,7 +1136,10 @@
    "clip_source": "https://www.youtube.com/watch?v=Xd0jXnqLDEQ",
    "clip_author": "Avid Fitness",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "dumbbell_calf_raise",
@@ -1033,7 +1159,10 @@
    "clip_source": "https://www.youtube.com/watch?v=oufRL_SB6Mk",
    "clip_author": "David Kimmerle",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "kettlebell_goblet_squat",
@@ -1054,7 +1183,10 @@
    "clip_source": "https://www.youtube.com/watch?v=yi8acorycAw",
    "clip_author": "Strive4impact",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells"
+   ]
   },
   {
    "id": "kettlebell_deadlift",
@@ -1074,7 +1206,10 @@
    "clip_source": "https://www.youtube.com/watch?v=B7q35TKact0",
    "clip_author": "Lance Goyke",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells"
+   ]
   },
   {
    "id": "chest_supported_dumbbell_row",
@@ -1094,7 +1229,11 @@
    "clip_source": "https://www.youtube.com/watch?v=llFTFDwmGcw",
    "clip_author": "Colossus Fitness",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "kettlebell_row",
@@ -1115,7 +1254,11 @@
    "clip_source": "https://www.youtube.com/watch?v=SyNxj7epvPE",
    "clip_author": "Men’sPower",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells",
+    "bench"
+   ]
   },
   {
    "id": "dumbbell_reverse_fly",
@@ -1135,7 +1278,10 @@
    "clip_source": "https://www.youtube.com/watch?v=0WGfrGFsr-k",
    "clip_author": "Fitnessyard",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells"
+   ]
   },
   {
    "id": "kettlebell_overhead_press",
@@ -1156,7 +1302,10 @@
    "clip_source": "https://www.youtube.com/watch?v=nnuHtXD2z6w",
    "clip_author": "Strive4impact",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells"
+   ]
   },
   {
    "id": "dumbbell_concentration_curl",
@@ -1178,7 +1327,11 @@
    "clip_source": "https://www.youtube.com/watch?v=-9N7N67GzFQ",
    "clip_author": "Fitnessyard",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "dumbbell_skull_crusher",
@@ -1196,7 +1349,11 @@
    "frames": 0,
    "arm": "tri",
    "clip": true,
-   "clip_source": "https://wger.de/media/exercise-video/245/c253303e-9160-4f1f-b4fe-daf1e6c8661d.MOV"
+   "clip_source": "https://wger.de/media/exercise-video/245/c253303e-9160-4f1f-b4fe-daf1e6c8661d.MOV",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
   },
   {
    "id": "kettlebell_curl",
@@ -1217,7 +1374,10 @@
    "clip_source": "https://www.youtube.com/watch?v=MMXjeLrdHks",
    "clip_author": "KettleWarrior",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells"
+   ]
   },
   {
    "id": "kettlebell_overhead_extension",
@@ -1238,7 +1398,10 @@
    "clip_source": "https://www.youtube.com/watch?v=OLG2S5d1fu8",
    "clip_author": "Eaton PT",
    "clip_license": "CC BY 3.0",
-   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/"
+   "clip_license_url": "https://creativecommons.org/licenses/by/3.0/",
+   "needs": [
+    "kettlebells"
+   ]
   }
  ],
  "groups": {
@@ -1369,6 +1532,120 @@
     }
    ]
   }
+ },
+ "gyms": {
+  "home": {
+   "label": "Home gym",
+   "summary": "Matrix multi-station, adjustable bench, dumbbells up to 50 lb, kettlebells.",
+   "dumbbell_max": 50,
+   "equipment": [
+    "dumbbells",
+    "kettlebells",
+    "bench",
+    "press_machine",
+    "high_pulley",
+    "low_row",
+    "leg_extension",
+    "leg_curl"
+   ]
+  },
+  "full": {
+   "label": "Full gym",
+   "summary": "Every machine and barbell. The trainer's original lineup."
+  }
+ },
+ "swaps": {
+  "pendulum_squat": [
+   "goblet_squat",
+   "split_squat",
+   "dumbbell_reverse_lunge",
+   "kettlebell_goblet_squat"
+  ],
+  "hack_squat": [
+   "goblet_squat",
+   "split_squat"
+  ],
+  "leg_press": [
+   "goblet_squat",
+   "split_squat"
+  ],
+  "romanian_deadlift": [
+   "kettlebell_deadlift"
+  ],
+  "hip_thrust": [
+   "romanian_deadlift",
+   "kettlebell_deadlift"
+  ],
+  "back_extension": [
+   "romanian_deadlift",
+   "kettlebell_deadlift"
+  ],
+  "machine_shoulder_press": [
+   "dumbbell_overhead_press",
+   "arnold_press",
+   "kettlebell_overhead_press"
+  ],
+  "standing_barbell_shoulder_press": [
+   "dumbbell_overhead_press",
+   "arnold_press",
+   "kettlebell_overhead_press"
+  ],
+  "machine_chest_press": [
+   "dumbbell_bench_press",
+   "incline_dumbbell_press",
+   "dumbbell_floor_press"
+  ],
+  "barbell_bench_press": [
+   "dumbbell_bench_press",
+   "incline_dumbbell_press",
+   "dumbbell_floor_press"
+  ],
+  "pec_deck_fly": [
+   "dumbbell_fly",
+   "incline_dumbbell_press"
+  ],
+  "lat_pulldown": [
+   "close_grip_pulldown",
+   "one_arm_dumbbell_row"
+  ],
+  "close_grip_pulldown": [
+   "lat_pulldown",
+   "one_arm_dumbbell_row"
+  ],
+  "seated_cable_row": [
+   "chest_supported_dumbbell_row",
+   "one_arm_dumbbell_row"
+  ],
+  "chest_supported_machine_row": [
+   "seated_cable_row",
+   "chest_supported_dumbbell_row",
+   "one_arm_dumbbell_row"
+  ],
+  "machine_dip": [
+   "dumbbell_overhead_extension",
+   "dumbbell_skull_crusher",
+   "kettlebell_overhead_extension"
+  ],
+  "single_arm_cable_pushdown": [
+   "dumbbell_overhead_extension",
+   "dumbbell_skull_crusher"
+  ],
+  "rope_pushdown": [
+   "single_arm_cable_pushdown",
+   "dumbbell_overhead_extension"
+  ],
+  "overhead_rope_extension": [
+   "dumbbell_overhead_extension",
+   "dumbbell_skull_crusher"
+  ],
+  "leg_extension": [
+   "dumbbell_reverse_lunge",
+   "split_squat"
+  ],
+  "hamstring_curl": [
+   "kettlebell_deadlift",
+   "dumbbell_calf_raise"
+  ]
  },
  "pools": {
   "A": [

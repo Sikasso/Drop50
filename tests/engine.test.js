@@ -245,3 +245,48 @@ test("trainer exercises preserve older IDs and support swaps", () => {
     assert.ok(x.clip_source.includes("1bigten.fit"));
   }
 });
+
+test("home gym: every workout resolves to equipment it has, with no repeats", () => {
+  const lineups = [...plan.rotation.map((t) => t.blocks), ...Object.values(plan.focuses).map((f) => f.blocks).filter(Boolean)];
+  for (const gym of Object.keys(plan.gyms)) for (const blocks of lineups) {
+    const out = E.lineup(plan, gym, blocks), ids = out.flatMap((b) => b.ex);
+    assert.equal(ids.length, blocks.flatMap((b) => b.ex).length, `${gym}: nothing dropped`);
+    assert.equal(new Set(ids).size, ids.length, `${gym}: ${ids}`);
+    for (const id of ids) assert.ok(E.available(plan, gym, id), `${gym}: ${id}`);
+  }
+  assert.deepEqual(E.lineup(plan, "full", plan.rotation[1].blocks).map((b) => b.ex), plan.rotation[1].blocks.map((b) => b.ex));
+  for (const x of plan.exercises) assert.ok(x.needs.length, x.id);
+  for (const [id, alts] of Object.entries(plan.swaps)) for (const alt of [id, ...alts]) assert.ok(E.exercise(plan, alt), alt);
+});
+
+test("changing gym mid-workout keeps logged sets and can return to the original lineup", () => {
+  const s = E.newSession(plan, 1, START, START, 0, "full");
+  const logged = s.entries.A;
+  Object.assign(logged.sets[0], { w: 90, r: 10, done: true });
+
+  assert.equal(E.setGym(plan, s, "home"), true);
+  assert.equal(s.entries.A, logged);
+  assert.equal(s.entries.D.ex, "dumbbell_bench_press");
+  assert.equal(s.entries.D.planned, "barbell_bench_press");
+  assert.equal(s.entries.F2.ex, "dumbbell_overhead_extension");
+  assert.equal(E.setGym(plan, s, "home"), false);
+
+  assert.equal(E.setGym(plan, s, "full"), true);
+  assert.equal(s.entries.D.ex, "barbell_bench_press");
+  assert.equal(s.entries.F2.ex, "machine_dip");
+  assert.equal(s.entries.A, logged);
+
+  const home = E.newSession(plan, 1, START, START, 0, "home");
+  assert.equal(home.entries.A.ex, "goblet_squat");
+  E.setFocus(plan, home, "chest");
+  assert.deepEqual(Object.values(home.entries).map((e) => e.ex), ["dumbbell_bench_press", "machine_chest_press", "dumbbell_fly"]);
+});
+
+test("dumbbell targets stop at the heaviest pair the gym has", () => {
+  const presc = plan.phases[0].presc.compound;
+  const t = { sets: presc.map(() => ({ w: 55, r: 8 })), note: "", kind: "up" };
+  const capped = E.capTargets(t, presc, 50);
+  assert.deepEqual(capped.sets[0], { w: 50, r: 12 });
+  assert.equal(E.capTargets(t, presc, undefined), t);
+  assert.equal(E.defaultState(START).gym, "home");
+});
