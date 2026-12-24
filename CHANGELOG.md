@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — 3D demos and core
+- Seven new exercises with looping male 3D demos: dead bug, front plank, side plank, cable rope face pull, push-up, dumbbell Bulgarian split squat and kettlebell swing.
+- New Core focus (tap the workout name on Today): a dead bug, front plank and side plank circuit. Planks are logged in seconds.
+- The others are in Swap exercise. Existing videos and the three-week rotation are unchanged.
+
 ## 2026-12-23 — Gym picker
 - Pick where you're training from Today or the workout screen. Home gym is the default; its workouts and swaps only use equipment that is there (e.g. goblet squat for pendulum squat, dumbbell bench for barbell bench).
 - Full gym keeps the trainer's original lineup. Logged sets stay if you change gym mid-workout.

@@ -43,6 +43,11 @@
    "kind": "arms",
    "rest": 75
   },
+  "I": {
+   "label": "Core",
+   "kind": "arms",
+   "rest": 60
+  },
   "X": {
    "label": "Finisher",
    "kind": "finisher",
@@ -1402,6 +1407,241 @@
    "needs": [
     "kettlebells"
    ]
+  },
+  {
+   "id": "dead_bug",
+   "name": "Dead bug",
+   "group": "core",
+   "slot": "I",
+   "gear": "Bodyweight",
+   "basis": "added",
+   "inc": 5,
+   "cues": [
+    "Lie on your back with arms straight up, hips and knees bent to 90°.",
+    "Press your lower back into the floor and lower the opposite arm and leg.",
+    "Return and switch sides without letting your back lift."
+   ],
+   "mistake": "Lower back arching off the floor.",
+   "frames": 0,
+   "uni": true,
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "mat"
+   ]
+  },
+  {
+   "id": "front_plank",
+   "name": "Front plank",
+   "group": "core",
+   "slot": "I",
+   "gear": "Bodyweight",
+   "basis": "added",
+   "inc": 5,
+   "cues": [
+    "Forearms on the floor, elbows under your shoulders, legs straight.",
+    "Squeeze your glutes, brace your stomach and keep a straight line from head to heels."
+   ],
+   "mistake": "Hips sagging or piking up.",
+   "frames": 0,
+   "presc": [
+    {
+     "min": 20,
+     "max": 45,
+     "rir": 2,
+     "sec": true
+    },
+    {
+     "min": 20,
+     "max": 45,
+     "rir": 2,
+     "sec": true
+    },
+    {
+     "min": 20,
+     "max": 45,
+     "rir": 2,
+     "sec": true
+    }
+   ],
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "mat"
+   ]
+  },
+  {
+   "id": "side_plank",
+   "name": "Side plank",
+   "group": "core",
+   "slot": "I",
+   "gear": "Bodyweight",
+   "basis": "added",
+   "inc": 5,
+   "cues": [
+    "Elbow under your shoulder, legs straight, feet stacked or staggered.",
+    "Lift your hips until your body is straight. Hold, then switch sides."
+   ],
+   "mistake": "Hips dropping or rolling backward.",
+   "frames": 0,
+   "uni": true,
+   "presc": [
+    {
+     "min": 15,
+     "max": 30,
+     "rir": 2,
+     "sec": true
+    },
+    {
+     "min": 15,
+     "max": 30,
+     "rir": 2,
+     "sec": true
+    },
+    {
+     "min": 15,
+     "max": 30,
+     "rir": 2,
+     "sec": true
+    }
+   ],
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "mat"
+   ]
+  },
+  {
+   "id": "face_pull",
+   "name": "Cable rope face pull",
+   "group": "shoulders",
+   "slot": "G",
+   "gear": "Cable",
+   "basis": "total",
+   "inc": 5,
+   "cues": [
+    "Set the rope at about face height or higher and step back.",
+    "Pull toward your face with elbows high, separating your hands.",
+    "Return slowly until your arms are straight."
+   ],
+   "mistake": "Leaning back and turning it into a row.",
+   "frames": 0,
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "high_pulley",
+    "rope"
+   ]
+  },
+  {
+   "id": "push_up",
+   "name": "Push-up",
+   "group": "chest",
+   "slot": "G",
+   "gear": "Bodyweight",
+   "basis": "added",
+   "inc": 5,
+   "cues": [
+    "Hands a little wider than your shoulders, body in one straight line.",
+    "Lower your chest toward the floor with elbows about 45° from your body.",
+    "Press back up without letting your hips sag."
+   ],
+   "mistake": "Hips dropping or elbows flaring straight out.",
+   "frames": 0,
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "mat"
+   ]
+  },
+  {
+   "id": "bulgarian_split_squat",
+   "name": "Dumbbell Bulgarian split squat",
+   "group": "legs",
+   "slot": "A",
+   "gear": "Dumbbell",
+   "basis": "each",
+   "inc": 5,
+   "cues": [
+    "Rest your back foot on a bench and step the front foot well forward.",
+    "Lower your back knee toward the floor, keeping the front foot flat.",
+    "Drive through the front foot. Do all reps, then switch legs."
+   ],
+   "mistake": "Standing too close to the bench, so the front heel lifts.",
+   "frames": 0,
+   "uni": true,
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "dumbbells",
+    "bench"
+   ]
+  },
+  {
+   "id": "kettlebell_swing",
+   "name": "Kettlebell swing",
+   "group": "legs",
+   "slot": "B",
+   "gear": "Kettlebell",
+   "basis": "single",
+   "inc": 5,
+   "cues": [
+    "Hinge and hike the bell back between your legs with a flat back.",
+    "Snap your hips forward to float the bell to chest height.",
+    "Let it fall, then hinge again. Your arms only guide it."
+   ],
+   "mistake": "Squatting the swing or lifting the bell with your arms.",
+   "frames": 0,
+   "presc": [
+    {
+     "min": 12,
+     "max": 20,
+     "rir": 2
+    },
+    {
+     "min": 12,
+     "max": 20,
+     "rir": 2
+    },
+    {
+     "min": 12,
+     "max": 20,
+     "rir": 2
+    }
+   ],
+   "clip": true,
+   "clip_3d": true,
+   "clip_author": "TalktoFit",
+   "clip_license": "MIT",
+   "clip_source": "https://github.com/cihataykas/talktofit-3d-exercises",
+   "clip_license_url": "https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE",
+   "needs": [
+    "kettlebells"
+   ]
   }
  ],
  "groups": {
@@ -1410,7 +1650,8 @@
   "back": "Back",
   "shoulders": "Shoulders",
   "biceps": "Biceps",
-  "triceps": "Triceps"
+  "triceps": "Triceps",
+  "core": "Core"
  },
  "focuses": {
   "full": {
@@ -1531,6 +1772,21 @@
      ]
     }
    ]
+  },
+  "core": {
+   "label": "Core",
+   "summary": "A short circuit: dead bug, front plank and side plank.",
+   "minutes": 12,
+   "blocks": [
+    {
+     "slot": "I",
+     "ex": [
+      "dead_bug",
+      "front_plank",
+      "side_plank"
+     ]
+    }
+   ]
   }
  },
  "gyms": {
@@ -1542,6 +1798,7 @@
     "dumbbells",
     "kettlebells",
     "bench",
+    "mat",
     "press_machine",
     "high_pulley",
     "low_row",
@@ -1645,6 +1902,9 @@
   "hamstring_curl": [
    "kettlebell_deadlift",
    "dumbbell_calf_raise"
+  ],
+  "face_pull": [
+   "dumbbell_reverse_fly"
   ]
  },
  "pools": {

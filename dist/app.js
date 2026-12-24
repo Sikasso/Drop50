@@ -1,7 +1,7 @@
 /* Drop50 v2 — UI. All data lives on this device (localStorage); see engine.js for program + progression logic. */
 "use strict";
 const E = window.Engine;
-const VERSION = "2026.12.23-2334";
+const VERSION = "2026.12.24-1916";
 let plan = null, state = null;
 const ui = { tab: "today", open: null, form: {}, demo: {}, sheet: null, rest: null, discardArmed: false, update: null };
 const $ = (s, r = document) => r.querySelector(s);
@@ -46,9 +46,11 @@ const phaseNow = (date = today()) => E.phaseFor(plan, state.profile.startDate, d
 const rxText = (presc) => {
   const rir = presc[0].rir === 0 ? "to failure" : presc[0].rir >= 2 ? "2–3 in the tank" : "1–2 in the tank";
   const same = E.schemeOf(presc) === "straight";
-  return { sets: same ? `${presc.length} × ${presc[0].min}–${presc[0].max}` : presc.map((p) => `${p.min}–${p.max}`).join(" / "), rir };
+  const s = presc[0].sec ? "s" : "";
+  return { sets: same ? `${presc.length} × ${presc[0].min}–${presc[0].max}${s}` : presc.map((p) => `${p.min}–${p.max}`).join(" / "), rir };
 };
-const setsTxt = (entry) => E.doneSets(entry).map((s) => `${n(s.w) ? fmtN(n(s.w)) : "BW"}×${s.r}`).join(", ");
+const secs = (entry) => (entry.presc?.[0]?.sec ? "s" : "");
+const setsTxt = (entry) => E.doneSets(entry).map((s) => `${n(s.w) ? fmtN(n(s.w)) : "BW"}×${s.r}${secs(entry)}`).join(", ");
 function targetsFor(session, key) {
   const entry = session.entries[key], x = ex(entry.ex);
   const hist = E.exposures(state, entry.ex, session.id);
@@ -131,7 +133,7 @@ function todayView() {
     const entries = blockKeys(s, block).map((k) => s.entries[k]);
     return { slot: slotOf(block), ex: entries.map((e) => e.ex), presc: entries.map((e) => e.presc), label: blockLabel(s, block), done: blockDone(s, block) };
   }) : E.lineup(plan, state.gym, focus.blocks || tpl.blocks).map((b) => ({
-    ...b, presc: [E.prescription(plan, ph.index, b.slot)], label: plan.slots[b.slot].label,
+    ...b, presc: b.ex.map((id) => E.prescription(plan, ph.index, b.slot, id)), label: plan.slots[b.slot].label,
   }));
   const rows = blocks.map((b) => {
     const sets = [...new Set(b.presc.map((p) => rxText(p).sets))].join(" + ");
@@ -239,13 +241,13 @@ function cardHTML(s, slot) {
   const showForm = ui.form[slot] ?? keys.some((k) => !ex(s.entries[k].ex).frames && !ex(s.entries[k].ex).clip);
   const lasts = keys.map((k) => lastHTML(s, k, isPair)).join("");
   return `<section class="card open" id="card-${slot}" style="${colorVar(slot)}">${head}<div class="card-body">
-    <div class="ex-title"><div class="pat">${esc(label)}${slotOf(slot) === "X" ? " · optional" : ""}</div><h3>${esc(names)}</h3>${isPair ? `<div class="ss">Superset: do ${keys.map((k, i) => {
+    <div class="ex-title"><div class="pat">${esc(label)}${slotOf(slot) === "X" ? " · optional" : ""}</div><h3>${esc(names)}</h3>${isPair ? `<div class="ss">${keys.length > 2 ? "Circuit" : "Superset"}: do ${keys.map((k, i) => {
       const lift = ex(s.entries[k].ex);
-      return `<b>${"ab"[i]}</b> ${esc(lift.name.toLowerCase())}${lift.uni ? " (reps per side)" : ""}`;
-    }).join(", then ")}, then rest.</div>` : x.uni ? `<div class="ss">Reps are per side.</div>` : ""}</div>
-    <div class="rx-line">${(sameRx ? prescriptions.slice(0, 1) : prescriptions).map((rx, i) => `<span class="tag num">${sameRx ? "" : `${"ab"[i]} · `}${rx.sets} · ${rx.rir}</span>`).join("")}<span class="tag num">Rest ${clock(blockRest(s, slot))}</span></div>
+      return `<b>${"abc"[i]}</b> ${esc(lift.name.toLowerCase())}${lift.uni ? " (per side)" : ""}`;
+    }).join(", then ")}, then rest.</div>` : x.uni ? `<div class="ss">${first.presc[0].sec ? "Time is" : "Reps are"} per side.</div>` : ""}</div>
+    <div class="rx-line">${(sameRx ? prescriptions.slice(0, 1) : prescriptions).map((rx, i) => `<span class="tag num">${sameRx ? "" : `${"abc"[i]} · `}${rx.sets} · ${rx.rir}</span>`).join("")}<span class="tag num">Rest ${clock(blockRest(s, slot))}</span></div>
     ${lasts}
-    <div class="sets"><div class="sets-head"><span>Set</span><span>Weight</span><span style="text-align:center">Reps</span><span></span></div>${setRows(s, keys)}</div>
+    <div class="sets"><div class="sets-head"><span>Set</span><span>Weight</span><span style="text-align:center">${repsHead(keys.map((k) => s.entries[k]))}</span><span></span></div>${setRows(s, keys)}</div>
     <div class="card-tools"><button class="pill" data-act="swap" data-slot="${slot}">Swap exercise</button><button class="pill" data-act="history" data-ex="${keys.map((k) => s.entries[k].ex).join(",")}">History</button></div>
     ${nextName ? `<div class="next-exercise">Next <span>${esc(nextName)}</span></div>` : ""}
     <section class="guidance" aria-label="Exercise guidance"><div class="guidance-head"><b>Guidance</b><div class="guidance-tabs" role="group" aria-label="Guidance view"><button data-act="guide" data-slot="${slot}" data-v="demo" aria-pressed="${!showForm}" ${hasDemo ? "" : "disabled"}>Demo</button><button data-act="guide" data-slot="${slot}" data-v="form" aria-pressed="${showForm}">Form</button></div></div>
@@ -256,12 +258,12 @@ function demoHTML(s, slot, keys) {
   const lifts = keys.map((k) => ex(s.entries[k].ex));
   const selected = Math.min(ui.demo[slot] ?? 0, lifts.length - 1);
   const toggle = lifts.length > 1 ? `<div class="demo-toggle" role="group" aria-label="Exercise demo">
-    ${lifts.map((lift, i) => `<button data-act="demo" data-slot="${slot}" data-v="${i}" aria-label="${"AB"[i]}. ${esc(lift.name)} demonstration" aria-pressed="${i === selected}">${"AB"[i]}</button>`).join("")}
+    ${lifts.map((lift, i) => `<button data-act="demo" data-slot="${slot}" data-v="${i}" aria-label="${"ABC"[i]}. ${esc(lift.name)} demonstration" aria-pressed="${i === selected}">${"ABC"[i]}</button>`).join("")}
   </div>` : "";
   return mediaHTML(lifts[selected]) + toggle;
 }
 function mediaHTML(x) {
-  if (x.clip) return `<div class="media local-clip"><video src="media/${esc(x.id)}.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${esc(x.name)} demonstration"></video><button class="clip-control" data-act="toggle-clip" aria-label="Play ${esc(x.name)} demonstration" title="Play demonstration"><span aria-hidden="true">▶</span></button></div><div class="clip-credit"><a href="${esc(x.clip_source)}" target="_blank" rel="noopener noreferrer">Video by ${esc(x.clip_author || "Goulart")}</a> · <a href="${esc(x.clip_license_url || "https://creativecommons.org/licenses/by-sa/4.0/")}" target="_blank" rel="noopener noreferrer">${esc(x.clip_license || "CC BY-SA 4.0")}</a> · trimmed and muted${x.clip_license === "Rights not specified" ? " · Follow the sets in your plan" : ""}</div>`;
+  if (x.clip) return `<div class="media local-clip${x.clip_3d ? " three-d" : ""}"><video src="media/${esc(x.id)}.mp4" muted loop playsinline disablepictureinpicture disableremoteplayback ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "" : "autoplay"} aria-label="${esc(x.name)} demonstration"></video><button class="clip-control" data-act="toggle-clip" aria-label="Play ${esc(x.name)} demonstration" title="Play demonstration"><span aria-hidden="true">▶</span></button></div><div class="clip-credit"><a href="${esc(x.clip_source)}" target="_blank" rel="noopener noreferrer">${x.clip_3d ? "3D animation by" : "Video by"} ${esc(x.clip_author || "Goulart")}</a> · <a href="${esc(x.clip_license_url || "https://creativecommons.org/licenses/by-sa/4.0/")}" target="_blank" rel="noopener noreferrer">${esc(x.clip_license || "CC BY-SA 4.0")}</a>${x.clip_3d ? "" : " · trimmed and muted"}${x.clip_license === "Rights not specified" ? " · Follow the sets in your plan" : ""}</div>`;
   if (!x.frames) return `<div class="media demo-missing"><b>${esc(x.name)}</b><span>Follow the form tips below</span></div>`;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches, step = x.frames === 3 ? 0.9 : 1.1;
   return `<div class="media ${still ? "" : "play"} ${x.frames === 2 ? "f2" : ""}" style="--dur:${step * x.frames}s;--step:${step}s" data-act="media" role="img" aria-label="${esc(x.name)} pose guide">
@@ -272,6 +274,10 @@ function lastHTML(s, key, isPair) {
   const name = isPair ? `<b>${esc(ex(entry.ex).name)}</b> · ` : "";
   if (!last) return `<div class="last">${name}<b>First time.</b><span class="goal">${esc(t.note)}</span></div>`;
   return `<div class="last ${t.kind === "up" || t.kind === "rpt-start" ? "up" : ""}">${name}Last ${fmtDate(last.date, { month: "short", day: "numeric" })}: <b class="num">${setsTxt(last.entry)}</b><span class="goal">${esc(t.note)}</span></div>`;
+}
+function repsHead(entries) {
+  const timed = entries.filter((e) => e.presc[0].sec).length;
+  return !timed ? "Reps" : timed === entries.length ? "Seconds" : "Reps / sec";
 }
 function setRows(s, keys) {
   const per = keys.map((k) => ({ k, entry: s.entries[k], x: ex(s.entries[k].ex), t: targetsFor(s, k).t }));
@@ -285,10 +291,11 @@ function setRows(s, keys) {
     const tg = p.t.sets[i] || p.t.sets[p.t.sets.length - 1];
     const wPh = tg.w == null ? "—" : p.x.basis === "added" && !tg.w ? "BW" : fmtN(tg.w);
     const id = `${p.k}:${i}`;
+    const sec = p.entry.presc[0].sec, what = sec ? "seconds" : "reps", step = sec ? 5 : 1;
     html += `<div class="set ${st.done ? "done" : ""} ${id === next ? "next" : ""} ${keys.length > 1 && j === 0 && i > 0 ? "pair-gap" : ""}" style="--c:var(--${p.k[0]})">
       <span class="n">${i + 1}${keys.length > 1 ? "abc"[j] : ""}</span>
       <label class="fld"><input inputmode="decimal" enterkeyhint="next" aria-label="Set ${i + 1} weight" data-k="${p.k}" data-i="${i}" data-f="w" placeholder="${wPh}" value="${esc(st.w)}"><span class="u">${unit(p.x)}</span></label>
-      <div class="reps"><button data-act="rep" data-d="-1" data-k="${p.k}" data-i="${i}" aria-label="One fewer rep">−</button><input inputmode="numeric" aria-label="Set ${i + 1} reps" data-k="${p.k}" data-i="${i}" data-f="r" placeholder="${tg.r}" value="${esc(st.r)}"><button data-act="rep" data-d="1" data-k="${p.k}" data-i="${i}" aria-label="One more rep">+</button></div>
+      <div class="reps"><button data-act="rep" data-d="${-step}" data-k="${p.k}" data-i="${i}" aria-label="${sec ? "Five seconds less" : "One fewer rep"}">−</button><input inputmode="numeric" aria-label="Set ${i + 1} ${what}" data-k="${p.k}" data-i="${i}" data-f="r" placeholder="${tg.r}" value="${esc(st.r)}"><button data-act="rep" data-d="${step}" data-k="${p.k}" data-i="${i}" aria-label="${sec ? "Five seconds more" : "One more rep"}">+</button></div>
       <button class="chk" data-act="check" data-k="${p.k}" data-i="${i}" aria-label="${st.done ? "Undo" : "Complete"} set ${i + 1}">${CHECK}</button></div>`;
   }
   return html;
@@ -338,7 +345,7 @@ function check(key, i) {
   const tg = targetsFor(s, key).t.sets[i];
   const w = n(st.w) ?? tg.w, r = n(st.r) ?? tg.r;
   if (w == null) { const inp = $(`input[data-k="${key}"][data-i="${i}"][data-f="w"]`); inp?.focus(); toast("Enter the weight you used"); return; }
-  if (!r) { toast("Enter your reps"); return; }
+  if (!r) { toast(entry.presc[0].sec ? "Enter your time" : "Enter your reps"); return; }
   Object.assign(st, { w, r, done: true });
   haptic(); save();
   const slot = E.blockOfKey(key), keys = blockKeys(s, slot);
@@ -640,10 +647,10 @@ function progressView() {
   <div class="trio"><div><b>${done.length}</b><span>workouts</span></div><div><b>${weekDone()}/${p.days.length}</b><span>this week</span></div><div><b>${streak}</b><span>week streak</span></div></div>
   <div class="section"><h2>Lifts</h2><span class="aside">vs. last time</span></div>
   ${lifts.length ? `<div class="group">${lifts.map(({ x, h }) => {
-    const best = (e) => Math.max(...E.doneSets(e).map((s) => E.e1rm(n(s.w) || 0, n(s.r), 0)));
+    const best = (e) => Math.max(...E.doneSets(e).map((s) => (n(s.w) ? E.e1rm(n(s.w), n(s.r), 0) : n(s.r)))); // bodyweight: more reps or time
     const d = h[1] ? best(h[0].entry) - best(h[1].entry) : null;
     const top = E.doneSets(h[0].entry).reduce((a, s) => ((n(s.w) || 0) > (n(a.w) || 0) ? s : a));
-    return `<button class="row" style="width:100%;text-align:left;${colorVar(x.slot)}" data-act="history" data-ex="${x.id}"><span class="dot-c"></span><span class="grow">${esc(x.name)}<div class="sub num">Top set ${n(top.w) ? fmtN(n(top.w)) : "BW"} × ${top.r} · ${fmtDate(h[0].date, { month: "short", day: "numeric" })}</div></span><span class="delta ${d > 0 ? "pos" : ""}">${d == null ? "New" : d > 0.5 ? "Up" : d < -0.5 ? "Down" : "Even"}</span>${CHEV}</button>`;
+    return `<button class="row" style="width:100%;text-align:left;${colorVar(x.slot)}" data-act="history" data-ex="${x.id}"><span class="dot-c"></span><span class="grow">${esc(x.name)}<div class="sub num">Top set ${n(top.w) ? fmtN(n(top.w)) : "BW"} × ${top.r}${secs(h[0].entry)} · ${fmtDate(h[0].date, { month: "short", day: "numeric" })}</div></span><span class="delta ${d > 0 ? "pos" : ""}">${d == null ? "New" : d > 0.5 ? "Up" : d < -0.5 ? "Down" : "Even"}</span>${CHEV}</button>`;
   }).join("")}</div>` : `<div class="empty">Finish your first workout and every lift shows up here, with what to beat next time.</div>`}`;
 }
 function weekStreak() {

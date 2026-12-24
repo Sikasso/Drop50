@@ -22,6 +22,7 @@ New versions install in the background; Today shows **Update now** when one is r
 - `dist/` — the site (no build step): `index.html`, `styles.css`, `app.js` (UI), `engine.js` (program +
   progression logic, shared with tests), `plan.json` (program data), `sw.js` (offline cache), `media/` (demo frames).
 - `tools/build_plan.py` — regenerates `dist/plan.json`; the schedule uses a smaller set of trainer-led movements and alternates several upper-body exercises.
+- `tools/render_3d.js` — renders the male 3D demo loops into `dist/media/` (usage at the top of the file).
 - `tools/release.sh` — stamps a new version into `app.js` + `sw.js` and runs the tests. Run before every push.
 - `tests/` — `node --test tests/`.
 - `docs/SPEC-v2.md` — the design spec.
