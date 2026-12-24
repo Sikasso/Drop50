@@ -24,8 +24,8 @@ test("rotation: nine trainer-led full-body sessions with varied upper-body optio
     }
   });
   for (const ex of plan.exercises) assert.ok(ex.cues.length >= 2 && ex.mistake && ex.gear && Number.isInteger(ex.frames) && ex.frames >= 0 && plan.groups[ex.group], ex.id);
-  for (const focus of Object.values(plan.focuses)) for (const block of focus.blocks || []) for (const id of block.ex)
-    assert.equal(E.exercise(plan, id).clip_author, "Alex Fumbah", id);
+  for (const [name, focus] of Object.entries(plan.focuses)) for (const block of focus.blocks || []) for (const id of block.ex)
+    assert.equal(E.exercise(plan, id).clip_author, name === "core" ? "TalktoFit" : "Alex Fumbah", id);
 });
 
 test("changing focus keeps checked and typed sets, even when the new workout uses the same slot", () => {
@@ -289,4 +289,27 @@ test("dumbbell targets stop at the heaviest pair the gym has", () => {
   assert.deepEqual(capped.sets[0], { w: 50, r: 12 });
   assert.equal(E.capTargets(t, presc, undefined), t);
   assert.equal(E.defaultState(START).gym, "home");
+});
+
+test("core focus: a three-move circuit with timed planks, available at both gyms", () => {
+  for (const gym of ["home", "full"]) {
+    const s = E.newSession(plan, 0, START, START, 0, gym);
+    assert.equal(E.setFocus(plan, s, "core"), true);
+    assert.deepEqual(Object.entries(s.entries).map(([k, e]) => [k, e.ex]), [["I1", "dead_bug"], ["I2", "front_plank"], ["I3", "side_plank"]]);
+    assert.equal(s.entries.I2.presc[0].sec, true);
+    assert.equal(s.entries.I1.presc[0].sec, undefined);
+  }
+});
+
+test("timed holds add five seconds up to the top of the range, never weight", () => {
+  const presc = E.exercise(plan, "front_plank").presc;
+  const after = (r) => E.suggest(presc, E.exposures({ sessions: [sessionWith("a", "2026-10-19T18:00:00", { I: entry("front_plank", presc, [[0, r], [0, r], [0, r]]) })] }, "front_plank"), 5, "added");
+  assert.deepEqual(after(30).sets.map((s) => [s.w, s.r]), [[0, 35], [0, 35], [0, 35]]);
+  assert.deepEqual(after(45).sets.map((s) => [s.w, s.r]), [[0, 45], [0, 45], [0, 45]]);
+  assert.match(after(45).note, /Top of the range/);
+});
+
+test("home gym has no rope, so the face pull swaps to a dumbbell reverse fly there", () => {
+  assert.equal(E.substitute(plan, "home", "face_pull"), "dumbbell_reverse_fly");
+  assert.equal(E.substitute(plan, "full", "face_pull"), "face_pull");
 });

@@ -95,3 +95,59 @@ Clips by Goulart, CC BY-SA 4.0, resized and muted.
 - `machine_chest_press.mp4` — [Alex Fumbah](https://www.tiktok.com/@1bigten.fit/video/7692922078218947871), 00:56–01:01.5, muted and resized.
 
 These sources did not specify a reuse license; permission to redistribute has not been established. Text in the videos may show different sets and reps from the Drop50 plan.
+
+## 3D male demonstrations
+
+`dead_bug`, `front_plank`, `side_plank`, `face_pull`, `push_up`, `bulgarian_split_squat` and `kettlebell_swing` `.mp4` were rendered with `tools/render_3d.js` from [TalktoFit 3D Exercises](https://github.com/cihataykas/talktofit-3d-exercises) (male body). Its movements are written as code rather than motion-captured. The cable machine in the face pull comes from [gym3d](https://github.com/devteamdrew/gym3d). Both are MIT licensed; the TalktoFit name and logo are not part of that license.
+
+### TalktoFit 3D Exercises
+
+```
+MIT License
+
+Copyright (c) 2026 Mustafa Cihat Aykaş
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### gym3d
+
+```
+MIT License
+
+Copyright (c) 2026 devteamdrew
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

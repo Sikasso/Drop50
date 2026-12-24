@@ -24,7 +24,8 @@
 
   E.template = (plan, seq) => plan.rotation[((seq % plan.rotation.length) + plan.rotation.length) % plan.rotation.length];
 
-  E.prescription = (plan, phaseIndex, slot) => plan.phases[phaseIndex].presc[plan.slots[slot].kind];
+  // An exercise can carry its own sets (timed holds, high-rep swings); otherwise the slot and month decide.
+  E.prescription = (plan, phaseIndex, slot, exId) => (exId && E.exercise(plan, exId)?.presc) || plan.phases[phaseIndex].presc[plan.slots[slot].kind];
   E.schemeOf = (presc) => (presc.every((p) => p.min === presc[0].min && p.max === presc[0].max) ? "straight" : "rpt");
 
   // Entries a session holds: A..E, F1 (biceps), F2 (triceps), X (finisher)
@@ -34,7 +35,7 @@
   E.hasSetData = (entry) => entry.sets.some((s) => s.done || s.w != null && s.w !== "" || s.r != null && s.r !== "");
 
   function newEntry(plan, phase, slot, ex, planned = ex) {
-    const presc = E.prescription(plan, phase, slot);
+    const presc = E.prescription(plan, phase, slot, ex);
     const entry = { ex, presc, scheme: E.schemeOf(presc), sets: presc.map(() => ({ w: "", r: "", done: false })) };
     if (planned !== ex) entry.planned = planned; // what the program asked for before the gym swapped it
     return entry;
@@ -171,12 +172,19 @@
     const blank = (note) => ({ sets: presc.map((p) => ({ w: bwOk ? 0 : null, r: p.min })), note, kind: "new" });
 
     if (!full) {
+      if (!last && presc[0].sec) return blank("Hold as long as your form stays tight.");
+      if (!last && bwOk && scheme !== "rpt") return blank(`Start with bodyweight and stop with ${presc[0].rir >= 2 ? "2–3" : "1–2"} reps left.`);
       if (!last) return blank(scheme === "rpt" ? "Pick a heavy weight for 4–6, then drop about 10% each set." : `Pick a weight you'd stop at with ${presc[0].rir >= 2 ? "2–3" : "1–2"} reps left.`);
       const ds = E.doneSets(last.entry), w = Math.max(...ds.map((s) => num(s.w) || 0));
       return { sets: presc.map((p) => ({ w, r: p.min })), note: "Last time wasn't finished — repeat the weight.", kind: "repeat" };
     }
 
     const L = full.entry;
+    if (presc[0].sec) { // timed holds build 5 seconds at a time up to the top of the range
+      const sets = presc.map((p, i) => { const s = L.sets[i] || L.sets[L.sets.length - 1]; return { w: num(s.w) || 0, r: Math.min(p.max, Math.max(p.min, num(s.r) + 5)) }; });
+      const top = L.sets.every((s) => num(s.r) >= presc[0].max);
+      return { sets, note: top ? "Top of the range — keep it strict, or add a plate." : "Hold 5 seconds longer.", kind: "reps" };
+    }
     if (scheme === "rpt" && L.scheme !== "rpt") {
       const lastRir = L.presc?.[0]?.rir ?? 2.5;
       const best = Math.max(...L.sets.map((s) => E.e1rm(num(s.w) || 0, num(s.r), lastRir)));

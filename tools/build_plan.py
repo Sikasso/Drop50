@@ -92,7 +92,7 @@ EX = [
        mistake="Letting the stack crash between reps."),
 ]
 
-GROUPS = {"legs": "Legs", "chest": "Chest", "back": "Back", "shoulders": "Shoulders", "biceps": "Biceps", "triceps": "Triceps"}
+GROUPS = {"legs": "Legs", "chest": "Chest", "back": "Back", "shoulders": "Shoulders", "biceps": "Biceps", "triceps": "Triceps", "core": "Core"}
 GROUP_BY_SLOT = {"A": "legs", "B": "legs", "C": "shoulders", "D": "chest", "E": "back"}
 for exercise in EX:
     if exercise["slot"] == "F":
@@ -195,6 +195,48 @@ EX += [
         "Arching your back or widening your elbows.", arm="tri"),
 ]
 
+# Exercises shown with 3D male demos (tools/render_3d.js). "sec" sets are timed holds.
+def hold(lo, hi):
+    return [dict(min=lo, max=hi, rir=2, sec=True) for _ in range(3)]
+
+EX += [
+    library_exercise("dead_bug", "Dead bug", "core", "I", "Bodyweight", "added", 5,
+        ["Lie on your back with arms straight up, hips and knees bent to 90°.",
+         "Press your lower back into the floor and lower the opposite arm and leg.",
+         "Return and switch sides without letting your back lift."],
+        "Lower back arching off the floor.", uni=True),
+    library_exercise("front_plank", "Front plank", "core", "I", "Bodyweight", "added", 5,
+        ["Forearms on the floor, elbows under your shoulders, legs straight.",
+         "Squeeze your glutes, brace your stomach and keep a straight line from head to heels."],
+        "Hips sagging or piking up.", presc=hold(20, 45)),
+    library_exercise("side_plank", "Side plank", "core", "I", "Bodyweight", "added", 5,
+        ["Elbow under your shoulder, legs straight, feet stacked or staggered.",
+         "Lift your hips until your body is straight. Hold, then switch sides."],
+        "Hips dropping or rolling backward.", uni=True, presc=hold(15, 30)),
+    library_exercise("face_pull", "Cable rope face pull", "shoulders", "G", "Cable", "total", 5,
+        ["Set the rope at about face height or higher and step back.",
+         "Pull toward your face with elbows high, separating your hands.",
+         "Return slowly until your arms are straight."],
+        "Leaning back and turning it into a row."),
+    library_exercise("push_up", "Push-up", "chest", "G", "Bodyweight", "added", 5,
+        ["Hands a little wider than your shoulders, body in one straight line.",
+         "Lower your chest toward the floor with elbows about 45° from your body.",
+         "Press back up without letting your hips sag."],
+        "Hips dropping or elbows flaring straight out."),
+    library_exercise("bulgarian_split_squat", "Dumbbell Bulgarian split squat", "legs", "A", "Dumbbell", "each", 5,
+        ["Rest your back foot on a bench and step the front foot well forward.",
+         "Lower your back knee toward the floor, keeping the front foot flat.",
+         "Drive through the front foot. Do all reps, then switch legs."],
+        "Standing too close to the bench, so the front heel lifts.", uni=True),
+    library_exercise("kettlebell_swing", "Kettlebell swing", "legs", "B", "Kettlebell", "single", 5,
+        ["Hinge and hike the bell back between your legs with a flat back.",
+         "Snap your hips forward to float the bell to chest height.",
+         "Let it fall, then hinge again. Your arms only guide it."],
+        "Squatting the swing or lifting the bell with your arms.",
+        presc=[dict(min=12, max=20, rir=2) for _ in range(3)]),
+]
+THREE_D = "dead_bug front_plank side_plank face_pull push_up bulgarian_split_squat kettlebell_swing".split()
+
 
 # Local licensed footage and exercise photo pairs.
 CLIPS = {
@@ -264,6 +306,11 @@ CC_CLIPS = {
 }
 PHOTO_DEMOS = set("barbell_bench_press chest_supported_dumbbell_row dumbbell_calf_raise dumbbell_concentration_curl dumbbell_floor_press dumbbell_fly dumbbell_reverse_lunge kettlebell_floor_press kettlebell_goblet_squat".split())
 for exercise in EX:
+    if exercise["id"] in THREE_D:
+        exercise.update(clip=True, clip_3d=True, clip_author="TalktoFit", clip_license="MIT",
+                        clip_source="https://github.com/cihataykas/talktofit-3d-exercises",
+                        clip_license_url="https://github.com/cihataykas/talktofit-3d-exercises/blob/main/LICENSE")
+        continue
     exercise["clip"] = exercise["id"] in CLIPS or exercise["id"] in CC_CLIPS or exercise["id"] in PERSONAL_CLIPS
     if exercise["clip"]:
         if exercise["id"] in PERSONAL_CLIPS:
@@ -296,12 +343,13 @@ for exercise in EX:
 # by the first workable entry in SWAPS. To add a gym, add one entry to GYMS.
 NEEDS = {
     "dumbbells": "split_squat goblet_squat romanian_deadlift dumbbell_curl hammer_curl dumbbell_overhead_extension lateral_raise single_arm_dumbbell_curl dumbbell_floor_press dumbbell_reverse_lunge dumbbell_calf_raise dumbbell_reverse_fly",
-    "dumbbells bench": "dumbbell_overhead_press arnold_press dumbbell_bench_press incline_dumbbell_press one_arm_dumbbell_row incline_dumbbell_curl dumbbell_fly chest_supported_dumbbell_row dumbbell_concentration_curl dumbbell_skull_crusher",
-    "kettlebells": "kettlebell_floor_press kettlebell_goblet_squat kettlebell_deadlift kettlebell_overhead_press kettlebell_curl kettlebell_overhead_extension",
+    "dumbbells bench": "dumbbell_overhead_press arnold_press dumbbell_bench_press incline_dumbbell_press one_arm_dumbbell_row incline_dumbbell_curl dumbbell_fly chest_supported_dumbbell_row dumbbell_concentration_curl dumbbell_skull_crusher bulgarian_split_squat",
+    "kettlebells": "kettlebell_floor_press kettlebell_goblet_squat kettlebell_deadlift kettlebell_overhead_press kettlebell_curl kettlebell_overhead_extension kettlebell_swing",
     "kettlebells bench": "kettlebell_row",
+    "mat": "dead_bug front_plank side_plank push_up",
     "press_machine": "machine_shoulder_press machine_chest_press",
     "high_pulley": "lat_pulldown close_grip_pulldown single_arm_cable_pushdown",
-    "high_pulley rope": "rope_pushdown overhead_rope_extension",
+    "high_pulley rope": "rope_pushdown overhead_rope_extension face_pull",
     "low_row": "seated_cable_row",
     "leg_extension": "leg_extension",
     "leg_curl": "hamstring_curl",
@@ -342,13 +390,14 @@ SWAPS = {id: alternatives.split() for id, alternatives in {
     "overhead_rope_extension": "dumbbell_overhead_extension dumbbell_skull_crusher",
     "leg_extension": "dumbbell_reverse_lunge split_squat",
     "hamstring_curl": "kettlebell_deadlift dumbbell_calf_raise",
+    "face_pull": "dumbbell_reverse_fly",
 }.items()}
 
 # A gym without an "equipment" list has everything, so it gets the trainer's original lineup.
 GYMS = {
     "home": {"label": "Home gym", "summary": "Matrix multi-station, adjustable bench, dumbbells up to 50 lb, kettlebells.",
              "dumbbell_max": 50,
-             "equipment": "dumbbells kettlebells bench press_machine high_pulley low_row leg_extension leg_curl".split()},
+             "equipment": "dumbbells kettlebells bench mat press_machine high_pulley low_row leg_extension leg_curl".split()},
     "full": {"label": "Full gym", "summary": "Every machine and barbell. The trainer's original lineup."},
 }
 
@@ -368,6 +417,8 @@ FOCUSES = {
                   E="lat_pulldown", G="chest_supported_machine_row"),
     "shoulders": focus("Shoulders", "Press with the machine and barbell.", 25,
                        C="machine_shoulder_press", G="standing_barbell_shoulder_press"),
+    "core": focus("Core", "A short circuit: dead bug, front plank and side plank.", 12,
+                  I="dead_bug front_plank side_plank"),
 }
 
 # Trainer-led options for future workouts; existing sessions keep their original IDs.
@@ -410,6 +461,7 @@ plan = {
     "F": {"label": "Arms", "kind": "arms", "rest": 75},
     "G": {"label": "Accessory", "kind": "arms", "rest": 75},
     "H": {"label": "Accessory", "kind": "arms", "rest": 75},
+    "I": {"label": "Core", "kind": "arms", "rest": 60},
     "X": {"label": "Finisher", "kind": "finisher", "rest": 60},
   },
   "phases": [
