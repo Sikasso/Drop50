@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-25 — Faster updates, settings icon
+- Updates only download new demo videos instead of all of them, and a cut-off download picks up where it stopped.
+- The settings button is a proper gear again.
+
 ## 2026-12-24 — 3D demos and core
 - Seven new exercises with looping male 3D demos: dead bug, front plank, side plank, cable rope face pull, push-up, dumbbell Bulgarian split squat and kettlebell swing.
 - New Core focus (tap the workout name on Today): a dead bug, front plank and side plank circuit. Planks are logged in seconds.
