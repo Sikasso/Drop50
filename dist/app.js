@@ -1,7 +1,7 @@
 /* Drop50 v2 — UI. All data lives on this device (localStorage); see engine.js for program + progression logic. */
 "use strict";
 const E = window.Engine;
-const VERSION = "2026.12.24-1916";
+const VERSION = "2026.12.25-1836";
 let plan = null, state = null;
 const ui = { tab: "today", open: null, form: {}, demo: {}, sheet: null, rest: null, discardArmed: false, update: null };
 const $ = (s, r = document) => r.querySelector(s);
@@ -13,7 +13,7 @@ const fmtN = (v) => (v == null ? "" : Number.isInteger(v) ? String(v) : String(M
 const plural = (k, w) => `${k} ${w}${k === 1 ? "" : "s"}`;
 const CHEV = `<svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5l5 5-5 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CHECK = `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
-const GEAR = `<svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zm8.1-2.3l1.7 1.3c.2.1.2.4.1.6l-1.6 2.8c-.1.2-.4.3-.6.2l-2-.8c-.4.3-.9.6-1.4.8l-.3 2.1c0 .2-.2.4-.5.4h-3.2c-.2 0-.4-.2-.5-.4l-.3-2.1c-.5-.2-1-.5-1.4-.8l-2 .8c-.2.1-.5 0-.6-.2l-1.6-2.8c-.1-.2-.1-.5.1-.6l1.7-1.3a6 6 0 010-1.7L2.2 9.8c-.2-.1-.2-.4-.1-.6l1.6-2.8c.1-.2.4-.3.6-.2l2 .8c.4-.3.9-.6 1.4-.8l.3-2.1c.1-.2.3-.4.5-.4h3.2c.3 0 .5.2.5.4l.3 2.1c.5.2 1 .5 1.4.8l2-.8c.2-.1.5 0 .6.2l1.6 2.8c.1.2.1.5-.1.6l-1.7 1.3a6 6 0 010 1.7z"/></svg>`;
+const GEAR = `<svg viewBox="0 0 24 24"><path fill-rule="evenodd" stroke="var(--t1)" stroke-width="1.2" stroke-linejoin="round" d="M10.16 4.63L10.44 2.12L13.56 2.12L13.84 4.63L15.91 5.49L17.88 3.91L20.09 6.12L18.51 8.09L19.37 10.16L21.88 10.44L21.88 13.56L19.37 13.84L18.51 15.91L20.09 17.88L17.88 20.09L15.91 18.51L13.84 19.37L13.56 21.88L10.44 21.88L10.16 19.37L8.09 18.51L6.12 20.09L3.91 17.88L5.49 15.91L4.63 13.84L2.12 13.56L2.12 10.44L4.63 10.16L5.49 8.09L3.91 6.12L6.12 3.91L8.09 5.49ZM12 8.6a3.4 3.4 0 100 6.8 3.4 3.4 0 000-6.8Z"/></svg>`;
 const DOWN = `<svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SYNC = `<svg viewBox="0 0 24 24"><path d="M12 4.5a7.5 7.5 0 016.9 4.6M19.5 4.5v4.8h-4.8M12 19.5a7.5 7.5 0 01-6.9-4.6M4.5 19.5v-4.8h4.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const MORE = `<svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18" cy="12" r="1.9"/></svg>`;
@@ -831,6 +831,7 @@ async function boot() {
     const watch = (w) => w && w.addEventListener("statechange", () => { if (w.state === "installed" && navigator.serviceWorker.controller) { ui.update = w; render(); } });
     if (reg.waiting && navigator.serviceWorker.controller) { ui.update = reg.waiting; render(); }
     reg.addEventListener("updatefound", () => watch(reg.installing));
+    watch(reg.installing); // an update that started before this page was listening
     let reloaded = false;
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
   }
